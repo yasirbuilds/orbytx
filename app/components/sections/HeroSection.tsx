@@ -59,7 +59,7 @@ const HeroSection = () => {
         </button>
       </div>
 
-      {/* 3D Graphics and Images */}
+      {/* 3D Graphics */}
       <div className="absolute w-5/12 h-[800px] bottom-[280px] left-1/2 -translate-x-1/2">
         <Image
           src="/Images/Hero_Orbit_.png"
