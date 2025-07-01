@@ -1,0 +1,156 @@
+import Image from "next/image";
+
+const executionPoints = [
+  {
+    description:
+      "Producing visual systems and branded content for high-stakes launches.",
+    icon: "/Images/E_Arrow_L.svg",
+    align: "right",
+  },
+  {
+    description:
+      "Launching a new product with complete design, development and go-to-market.",
+    icon: "/Images/E_Arrow_R.svg",
+    align: "left",
+  },
+  {
+    description: "Developing internal tools, AI products or Web3 integrations.",
+    icon: "/Images/E_Arrow_L.svg",
+    align: "right",
+  },
+  {
+    description:
+      "Scaling platforms with structured marketing and influencer campaigns.",
+    icon: "/Images/E_Arrow_R.svg",
+    align: "left",
+  },
+  {
+    description:
+      "Managing creator partnerships and paid growth across multiple channels.",
+    icon: "/Images/E_Arrow_L.svg",
+    align: "right",
+  },
+  {
+    description: "Rebranding or repositioning for investor-facing traction.",
+    icon: "/Images/E_Arrow_R.svg",
+    align: "left",
+  },
+];
+
+const ExecutionSection = () => {
+  return (
+    <section className="relative w-full pt-20 bg-[url('/Images/ex-bg.png')] bg-cover bg-center overflow-hidden">
+      <h2 className=" text-white text-6xl text-center leading-[74px] md:w-7/12 mx-auto">
+        Your execution journey starts here. Let&apos;s craft something extraordinary.
+      </h2>
+
+      <div className="relative mt-20 px-10">
+        <Image
+          className="mx-auto w-[44%]"
+          alt="Element"
+          src="/Images/Exe_Img.png"
+          width={800}
+          height={600}
+        />
+
+        <div className="absolute -top-5 w-[78%] left-1/2 -translate-x-1/2 flex justify-between">
+          <div className="flex items-start">
+            <div className="text-right mr-4">
+              <p className=" text-white  leading-[25px] md:w-[380px]">
+                {executionPoints[0].description}
+              </p>
+            </div>
+            <Image
+              className="w-[24px] h-[24px]"
+              alt="Icon"
+              src={executionPoints[0].icon}
+              width={24}
+              height={24}
+            />
+          </div>
+
+          <div className="flex items-start">
+            <Image
+              className="w-[24px] h-[24px]"
+              alt="Icon"
+              src={executionPoints[1].icon}
+              width={24}
+              height={24}
+            />
+            <div className="ml-4">
+              <p className=" text-white  leading-[25px] md:w-[320px]">
+                {executionPoints[1].description}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute top-[120px] w-[88%] left-1/2 -translate-x-1/2 flex justify-between">
+          <div className="flex items-start">
+            <div className="text-right mr-4">
+              <p className=" text-white  leading-[25px] md:w-[300px]">
+                {executionPoints[2].description}
+              </p>
+            </div>
+            <Image
+              className="w-[24px] h-[24px]"
+              alt="Icon"
+              src={executionPoints[2].icon}
+              width={24}
+              height={24}
+            />
+          </div>
+
+          <div className="flex items-start">
+            <Image
+              className="w-[24px] h-[24px]"
+              alt="Icon"
+              src={executionPoints[3].icon}
+              width={24}
+              height={24}
+            />
+            <div className="ml-4">
+              <p className=" text-white  leading-[25px] md:w-[350px]">
+                {executionPoints[3].description}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute top-[230px] w-[90%] left-1/2 -translate-x-1/2 flex justify-between">
+          <div className="flex items-start">
+            <div className="text-right mr-4">
+              <p className=" text-white  leading-[25px] md:w-[250px]">
+                {executionPoints[4].description}
+              </p>
+            </div>
+            <Image
+              className="w-[24px] h-[24px]"
+              alt="Icon"
+              src={executionPoints[4].icon}
+              width={24}
+              height={24}
+            />
+          </div>
+
+          <div className="flex items-start">
+            <Image
+              className="w-[24px] h-[24px]"
+              alt="Icon"
+              src={executionPoints[5].icon}
+              width={24}
+              height={24}
+            />
+            <div className="ml-4">
+              <p className=" text-white  leading-[25px] md:w-[220px]">
+                {executionPoints[5].description}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ExecutionSection;

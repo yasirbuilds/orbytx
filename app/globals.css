@@ -12,15 +12,82 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@font-face {
+  font-family: "Montserrat-Medium";
+  src: url("/Fonts/Montserrat-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Montserrat-Medium", sans-serif !important;
+}
+
+@font-face {
+  font-family: "Montserrat-Bold";
+  src: url("/Fonts/Montserrat-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Montserrat-Bold", sans-serif !important;
+}
+
+@font-face {
+  font-family: "Roboto-Regular";
+  src: url("/Fonts/Roboto-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+.roboto {
+  font-family: "Roboto-Regular", sans-serif !important;
+}
+
+/*  */
+
+*::-webkit-scrollbar {
+  width: 10px;
+}
+.no-scrollbar *::-webkit-scrollbar {
+  display: none;
+}
+*::-webkit-scrollbar-track {
+  background: #00000000;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #00F6FF, #7A00FF);
+  border-radius: 10px;
+}
+
+/*  */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Embla Carousel Styles */
+.embla {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .embla__slide {
+    flex: 0 0 29.25%; /* Shows 3.2 cards on desktop (100/3.2 = 31.25%) */
+  }
 }

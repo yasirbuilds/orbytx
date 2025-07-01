@@ -1,0 +1,77 @@
+import Image from "next/image";
+import Link from "next/link";
+
+const navItems = [
+  { name: "Home", id: "home" },
+  { name: "The Founder", id: "founder" },
+  { name: "About Tech", id: "about-tech" },
+  { name: "Services", id: "services" },
+];
+
+const Footer = () => {
+  return (
+    <div className="bg-[#0B001B] flex flex-col items-center pt-16">
+      <Link href="/">
+        <Image
+          className="w-[700px]"
+          alt="Artboard copy"
+          src="/Images/logo.svg"
+          width={800}
+          height={200}
+        />
+      </Link>
+
+      <div className="relative -top-12 -right-64">
+        <p className=" text-white text-sm w-[200px] mx-auto">
+          Orbytx Execution Across Web2, Web3 and AI
+        </p>
+      </div>
+      <div className="text-center">
+        <h4 className=" text-white md:text-4xl text-2xl mb-4">
+          Built to Execute.
+        </h4>
+
+        <h2 className=" text-white md:text-6xl text-4xl">Ready to Scale.</h2>
+
+        <p className=" text-white text-xl mt-6 leading-[37px] md:w-[700px]">
+          If your team is building with urgency, structure and long-term vision,
+          Orbytx is ready to power your execution layer.
+        </p>
+      </div>
+
+      <Link href="">
+        <div className="relative w-[236px] mt-12">
+          <div className="absolute w-[200px] h-[50px] top-3 left-[5px] rounded-[100px] bg-[linear-gradient(135deg,rgba(122,0,255,1)_0%,rgba(0,246,255,1)_100%)]" />
+          <div className="absolute top-6 left-[80px]  text-white text-lg">
+            Telegram
+          </div>
+          <Image
+            width={60}
+            height={60}
+            className="absolute w-[60px] h-[60px] top-1.5 left-0 object-cover"
+            alt="Telegram"
+            src="/Images/telegram.png"
+          />
+        </div>
+      </Link>
+
+      <nav className="flex space-x-10 mt-28">
+        {navItems.map((item, index) => (
+          <Link
+            key={index}
+            href={`#${item.id}`}
+            className="font-normal text-white text-lg"
+          >
+            {item.name}
+          </Link>
+        ))}
+      </nav>
+
+      <div className="w-10/12 h-[1px] bg-gray-700 mt-16" />
+
+      <p className=" text-white my-10">© 2025 Orbytx. All Rights Reserved</p>
+    </div>
+  );
+};
+
+export default Footer;
