@@ -55,7 +55,7 @@ const HeroSection = () => {
         if (stat.number !== null) {
           const duration = 1500; // Reduced to 1.5 seconds
           const steps = 100; // Increased steps for smoother animation
-          const increment = stat.number / steps;
+
           let currentStep = 0;
 
           const timer = setInterval(() => {
@@ -91,8 +91,8 @@ const HeroSection = () => {
   }, [isVisible]);
 
   return (
-    <section className="relative w-full 2xl:h-[1749px] h-[1150px] sm:h-[1750px] overflow-hidden">
-      <div className="absolute w-full 2xl:h-[1749px] h-[1150px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
+    <section className="relative w-full 2xl:h-[1200px] h-[1150px] sm:h-[1750px] overflow-hidden">
+      <div className="absolute w-full 2xl:h-[1200px] h-[1150px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
         {/* <div className="absolute top-0 left-0 w-full h-[1150px]">
           <Image
             src="/rectangle-2.png"
@@ -141,7 +141,7 @@ const HeroSection = () => {
           src="/Images/Orb_anima.png"
           alt="Rectangle"
           fill
-          className="object-cover opacity-50"
+          className="object-cover opacity-60"
           priority
         />
       </div>
@@ -156,12 +156,12 @@ const HeroSection = () => {
         />
       </div> */}
 
-      <div className="absolute top-[1078px] left-0 w-full h-[671px] hidden 2xl:block">
+      <div className="absolute top-[1078px] left-0 w-full h-[671px] hidden 2xl:bloc">
         <Image src="/ellipse-2.png" alt="Ellipse" fill className="w-full" />
       </div>
 
       {/* Desktop Stat Images */}
-      <div className="absolute bottom-[684px] left-0 w-full justify-center hidden 2xl:flex">
+      <div className="absolute bottom-[684px] left-0 w-full justify-center hidden 2xl:fle">
         <div className="absolute left-[250px] w-[220px] h-[300px]">
           <Image src="/Images/Stat_1.png" alt="Image" fill className="" />
         </div>
@@ -176,7 +176,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-20 left-0 w-full justify-between px-10 hidden 2xl:flex">
+      <div className="absolute bottom-20 left-0 w-full justify-between px-10 hidden 2xl:fle">
         <div className="relative w-[220px] h-[300px]">
           <Image
             src="/Images/Stat_2.png"
