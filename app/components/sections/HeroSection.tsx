@@ -1,25 +1,86 @@
+"use client";
+
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
+import { useState, useEffect, useRef } from "react";
 
 const stats = [
   {
     value: "200+ KOLs",
+    number: 200,
+    suffix: "+ KOLs",
     description: "In Our Network",
   },
   {
     value: "Elite Engineers",
+    number: null,
+    suffix: "Elite Engineers",
     description: "Scalable Solutions.",
   },
   {
     value: "50+ Projects",
+    number: 50,
+    suffix: "+ Projects",
     description: "Web2, Web3 & AI",
   },
 ];
 
 const HeroSection = () => {
+  const [counters, setCounters] = useState(stats.map(() => 0));
+  const [isVisible, setIsVisible] = useState(false);
+  const statsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isVisible) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    if (statsRef.current) {
+      observer.observe(statsRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isVisible]);
+
+  useEffect(() => {
+    if (isVisible) {
+      stats.forEach((stat, index) => {
+        if (stat.number !== null) {
+          const duration = 2000; // 2 seconds
+          const steps = 60;
+          const increment = stat.number / steps;
+          let currentStep = 0;
+
+          const timer = setInterval(() => {
+            currentStep++;
+            const currentValue = Math.min(
+              Math.floor(increment * currentStep),
+              stat.number
+            );
+
+            setCounters((prev) => {
+              const newCounters = [...prev];
+              newCounters[index] = currentValue;
+              return newCounters;
+            });
+
+            if (currentStep >= steps) {
+              clearInterval(timer);
+            }
+          }, duration / steps);
+        }
+      });
+    }
+  }, [isVisible]);
+
   return (
-    <section className="relative w-full 2xl:h-[2049px] h-[1850px] sm:h-[1750px] overflow-hidden">
-      <div className="absolute w-full 2xl:h-[2049px] h-[1850px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
+    <section className="relative w-full 2xl:h-[2049px] h-[1150px] sm:h-[1750px] overflow-hidden">
+      <div className="absolute w-full 2xl:h-[2049px] h-[1150px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
         <div className="absolute top-0 left-0 w-full h-[1150px]">
           <Image
             src="/rectangle-2.png"
@@ -44,24 +105,37 @@ const HeroSection = () => {
         <div className="absolute w-full h-[777px] top-[855px] left-0 rounded-[1352px/388.5px] blur-[79.85px] bg-[linear-gradient(135deg,rgba(122,0,255,1)_0%,rgba(0,246,255,1)_100%)]" />
       </div>
 
-      {/* Hero Content */}
-      <div className="absolute top-[201px] left-0 w-full text-center px-4 md:px-0">
-        <p className="text-white 2xl:text-6xl sm:text-4xl text-3xl">Built to Execute.</p>
-        <h1 className="text-white 2xl:text-8xl sm:text-6xl text-4xl mt-2 md:mt-0">
+      {/* Hero Content - Reduced z-index */}
+      <div className="absolute top-[201px] left-0 w-full text-center px-4 md:px-0 z-0 ">
+        <h1 className="text-white 2xl:text-6xl sm:text-4xl text-3xl opacity-100">
+          Built to Execute.
+        </h1>
+        <h1 className="text-white 2xl:text-8xl sm:text-6xl text-4xl mt-2 md:mt-0 opacity-100">
           Structured to Scale.
         </h1>
-        <p className="text-white md:text-xl text-lg 2xl:w-7/12 mx-auto mt-8 md:leading-[35px] leading-[30px]">
+        <p className="roboto text-white md:text-xl text-lg 2xl:w-7/12 mx-auto mt-8 md:leading-[35px] leading-[30px]">
           Orbytx delivers integrated execution across marketing, development,
           influencer strategy, public relations, design and content production.
         </p>
 
-        <button className="mt-12 bg-[#484ca480] rounded-full border border-solid border-white text-white text-xl px-12 py-3">
+        <button className="roboto mt-12 bg-[#484ca480] rounded-full border border-solid border-white text-white text-xl px-12 py-3">
           Book Consultation
         </button>
       </div>
 
+      {/* Animated Image - Increased z-index and positioned strategically */}
+      <div className="absolute top-32 md:top-28 left-1/2 -translate-x-1/2 md:w-[350px] md:h-[350px] w-[250px] h-[250px] z-40 smooth-float">
+        <Image
+          src="/Images/Orbit_Animate_.png"
+          alt="Rectangle"
+          fill
+          className="object-cover opacity-80"
+          priority
+        />
+      </div>
+
       {/* 3D Graphics */}
-      <div className="absolute 2xl:w-5/12 sm:w-8/12 w-full 2xl:h-[800px] sm:h-[650px] h-[400px] 2xl:bottom-[280px] sm:bottom-[390px] bottom-[700px] left-1/2 -translate-x-1/2">
+      <div className="absolute 2xl:w-5/12 sm:w-8/12 w-full 2xl:h-[800px] sm:h-[650px] h-[400px] 2xl:bottom-[280px] sm:bottom-[390px] bottom-[700px] left-1/2 -translate-x-1/2 z-10 hidden md:block">
         <Image
           src="/Images/Hero_Orbit_.png"
           alt="Artboard copy"
@@ -81,44 +155,88 @@ const HeroSection = () => {
         </div>
 
         <div className="absolute right-[240px] w-[220px] h-[300px]">
-          <Image src="/Images/Stat_3.png" alt="Image" fill className="object-" />
+          <Image
+            src="/Images/Stat_3.png"
+            alt="Image"
+            fill
+            className="object-"
+          />
         </div>
       </div>
 
       <div className="absolute bottom-20 left-0 w-full justify-between px-10 hidden 2xl:flex">
         <div className="relative w-[220px] h-[300px]">
-          <Image src="/Images/Stat_2.png" alt="Image" fill className="object-" />
+          <Image
+            src="/Images/Stat_2.png"
+            alt="Image"
+            fill
+            className="object-"
+          />
         </div>
 
         <div className="relative w-[220px] h-[300px]">
-          <Image src="/Images/Stat_4.png" alt="Image" fill className="object-" />
+          <Image
+            src="/Images/Stat_4.png"
+            alt="Image"
+            fill
+            className="object-"
+          />
         </div>
       </div>
 
       {/* Mobile Stat Images Marquee */}
-      <div className="absolute bottom-[400px] sm:bottom-[200px] left-0 w-full 2xl:hidden">
+      <div className="absolute bottom-[400px] sm:bottom-[200px] left-0 w-full hidden">
         <Marquee speed={50} gradient={false} pauseOnHover={true}>
           <div className="mx-4 w-[180px] h-[240px] relative">
-            <Image src="/Images/Stat_1.png" alt="Image" fill className="object-contain" />
+            <Image
+              src="/Images/Stat_1.png"
+              alt="Image"
+              fill
+              className="object-contain"
+            />
           </div>
           <div className="mx-4 w-[180px] h-[240px] relative">
-            <Image src="/Images/Stat_2.png" alt="Image" fill className="object-contain" />
+            <Image
+              src="/Images/Stat_2.png"
+              alt="Image"
+              fill
+              className="object-contain"
+            />
           </div>
           <div className="mx-4 w-[180px] h-[240px] relative">
-            <Image src="/Images/Stat_3.png" alt="Image" fill className="object-contain" />
+            <Image
+              src="/Images/Stat_3.png"
+              alt="Image"
+              fill
+              className="object-contain"
+            />
           </div>
           <div className="mx-4 w-[180px] h-[240px] relative">
-            <Image src="/Images/Stat_4.png" alt="Image" fill className="object-contain" />
+            <Image
+              src="/Images/Stat_4.png"
+              alt="Image"
+              fill
+              className="object-contain"
+            />
           </div>
         </Marquee>
       </div>
 
       {/* Stats */}
-      <div className="absolute bottom-[60px] md:left-0 left-4 w-full flex flex-col md:flex-row justify-center 2xl:space-x-24 gap-10 2xl:gap-0">
+      <div
+        ref={statsRef}
+        className="absolute bottom-[60px] md:left-0 left-4 w-full flex flex-col md:flex-row justify-center 2xl:space-x-24 gap-10 2xl:gap-0"
+      >
         {stats.map((stat, index) => (
           <div key={index} className="text-white">
-            <h3 className="2xl:text-4xl sm:text-3xl text-2xl">{stat.value}</h3>
-            <p className="font-medium 2xl:text-xl text-lg mt-2">{stat.description}</p>
+            <h3 className="2xl:text-4xl text-3xl">
+              {stat.number !== null
+                ? `${counters[index]}${stat.suffix.replace(/^\d+/, "")}`
+                : stat.value}
+            </h3>
+            <p className="font-medium 2xl:text-xl text-xl mt-2">
+              {stat.description}
+            </p>
           </div>
         ))}
       </div>

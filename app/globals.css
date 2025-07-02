@@ -62,7 +62,7 @@ h3 {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #00F6FF, #7A00FF);
+  background: linear-gradient(to bottom, #00f6ff, #7a00ff);
   border-radius: 10px;
 }
 
@@ -82,7 +82,7 @@ html {
 }
 
 .embla__slide {
-  flex: 0 0 100%;
+  flex: 0 0 90%;
   min-width: 0;
 }
 
@@ -96,4 +96,17 @@ html {
   .embla__slide {
     flex: 0 0 50%;
   }
+}
+
+@keyframes smoothFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+.smooth-float {
+  animation: smoothFloat 3s ease-in-out infinite;
 }

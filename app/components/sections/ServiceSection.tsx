@@ -57,12 +57,12 @@ const ServiceSection = () => {
 
   return (
     <section className="relative w-full py-20 md:pl-10 pl-4" id="services">
-      <h2 className="text-[#303030] 2xl:text-7xl sm:text-5xl text-4xl 2xl:w-4/12 pr-4 md:pr-0">
+      <h2 className="text-[#303030] 2xl:text-7xl sm:text-5xl text-4xl 2xl:w-4/12 pr-4 md:pr-0" data-aos="fade-right">
         We do it all IN-HOUSE
       </h2>
 
       <div className="flex justify-between items-center md:mr-10 gap-8">
-        <p className="text-[#303030] md:text-xl text-lg mt-8 leading-[35px] lg:max-w-6/12">
+        <p className="roboto text-[#303030] md:text-xl text-lg mt-8 leading-[35px] lg:max-w-6/12" data-aos="fade-right">
           One partner across every capability. No handoffs. No delays. Just
           focused, cross-functional execution from strategy through delivery.
         </p>

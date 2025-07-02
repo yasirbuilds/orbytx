@@ -40,7 +40,7 @@ const executionPoints = [
 const ExecutionSection = () => {
   return (
     <section className="relative w-full pt-20 bg-[url('/Images/ex-bg.png')] bg-cover bg-center overflow-hidden">
-      <h2 className="text-white 2xl:text-6xl sm:text-5xl text-4xl text-center md:leading-[74px] leading-[50px] 2xl:w-7/12 sm:w-11/12 mx-auto px-4 md:px-0">
+      <h2 className="text-white 2xl:text-6xl sm:text-5xl text-4xl text-center md:leading-[74px] leading-[50px] 2xl:w-7/12 sm:w-11/12 mx-auto px-4 md:px-0" data-aos="fade-up">
         Your execution journey starts here. Let&apos;s craft something extraordinary.
       </h2>
 
@@ -50,21 +50,22 @@ const ExecutionSection = () => {
           <div key={index} className="flex items-start gap-4">
             <Image
               className="w-[24px] h-[24px] flex-shrink-0 mt-1"
+              data-aos="fade-right"
               alt="Icon"
               src="/Images/E_Arrow_R.svg"
               width={24}
               height={24}
             />
-            <p className="text-white leading-[25px]">{point.description}</p>
+            <p className="text-white leading-[25px]" data-aos="fade-right">{point.description}</p>
           </div>
         ))}
       </div>
 
       <div className="relative mt-20 px-10">
         <Image
-          className="mx-auto md:w-[44%] w-full"
+          className="mx-auto md:w-[44%] w-full smooth-float drop-shadow-2xl"
           alt="Element"
-          src="/Images/Exe_Img.png"
+          src="/Images/Orb_exe.png"
           width={800}
           height={600}
         />

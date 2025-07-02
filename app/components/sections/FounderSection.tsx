@@ -6,28 +6,28 @@ const FounderSection = () => {
     <section className="relative w-full md:h-[1050px]" id="founder">
       <div className="md:px-10 px-4 h-full flex flex-col 2xl:flex-row">
         <div className="2xl:w-1/2 2xl:pt-28 pt-14">
-          <h2 className=" text-[#303030] 2xl:text-7xl sm:text-5xl text-4xl">The Founder</h2>
+          <h2 className=" text-[#303030] 2xl:text-7xl sm:text-5xl text-4xl" data-aos="fade-down">The Founder</h2>
 
-          <p className="  text-[#303030] md:text-xl text-lg mt-7">
+          <p className="  text-[#303030] md:text-xl text-lg mt-7 roboto" data-aos="fade-right">
             Andres Meneses is a Colombian serial entrepreneur and speaker,
             recognized as one of Arabian Business&apos;s Top 10 People in Crypto and
             one of Entrepreneur Magazine&apos;s Top 100 Entrepreneurs in the Middle
             East.;
           </p>
 
-          <p className="text-[#303030] md:text-xl text-lg mt-7">
+          <p className="text-[#303030] md:text-xl text-lg mt-7 roboto" data-aos="fade-right">
             He is also the founder of @crypto0gs, the #1 podcast on Binance
             Live. Born in Colombia under tough conditions, Andres faced extreme
             poverty, sleeping in a mechanic&apos;s garage, relying on food banks, and
             working odd jobs across Europe to survive.
           </p>
 
-          <button className="md:mt-12 mt-10 bg-[linear-gradient(135deg,rgba(122,0,255,1)_0%,rgba(0,246,255,1)_100%)] rounded-full text-white md:text-lg md:px-12 px-8 py-3">
+          <button className="roboto md:mt-12 mt-10 bg-[linear-gradient(135deg,rgba(122,0,255,1)_0%,rgba(0,246,255,1)_100%)] rounded-full text-white md:text-lg md:px-12 px-8 py-3" data-aos="fade-up">
             Book Consultation
           </button>
         </div>
 
-        <div className="2xl:w-1/2 w-full relative sm:h-[600px] h-[400px] mt-12 md:mt-0 2xl:h-auto">
+        <div className="2xl:w-1/2 w-full relative sm:h-[600px] h-[400px] mt-12 md:mt-0 2xl:h-auto" data-aos="fade-left">
           <Image
             className="absolute object-contain"
             alt="Founder Image"

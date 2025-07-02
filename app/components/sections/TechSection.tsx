@@ -5,77 +5,77 @@ const TechSection = () => {
   return (
     <section className="relative w-full h-[1900px" id="about-tech">
       <div className="h-[597px] bg-[linear-gradient(180deg,rgba(113,18,255,1)_0%,rgba(24,0,61,1)_100%)]" />
-      <div className="2xl:h-[1100px] sm:h-[750px]  h-[700px] bg-[#18003d]" />
+      <div className="2xl:h-[1100px] sm:h-[750px]  h-[650px] bg-[#18003d]" />
 
       <div className="absolute top-0 w-full h-full flex flex-col items-center overflow-hidden">
         {/* Partner Logos */}
         <div className="md:mt-[140px] mt-20">
           <Marquee speed={50} gradient={false} pauseOnHover={true}>
             <Image
-              className="h-[54px] object-cover mx-8"
+              className="md:h-[54px] h-9 object-contain mx-8"
               alt="Okx"
               src="/Images/TC_1.svg"
               width={120}
               height={54}
             />
             <Image
-              className="h-[54px] object-cover mx-8"
+              className="md:h-[54px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_4.svg"
               width={230}
               height={54}
             />
             <Image
-              className="h-[54px] object-cover mx-8"
+              className="md:h-[54px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_5.svg"
               width={220}
               height={54}
             />
             <Image
-              className="h-[54px] object-cover mx-8"
+              className="md:h-[54px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_3.svg"
               width={160}
               height={54}
             />
             <Image
-              className="h-[54px] object-cover mx-8"
+              className="md:h-[54px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_2.svg"
               width={230}
               height={100}
             />
             <Image
-              className="h-[54px] object-cover mx-8"
+              className="md:h-[54px] h-9 object-contain mx-8"
               alt="Okx"
               src="/Images/TC_1.svg"
               width={120}
               height={54}
             />
             <Image
-              className="h-[54px] object-cover mx-8"
+              className="md:h-[54px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_4.svg"
               width={230}
               height={54}
             />
             <Image
-              className="h-[54px] object-cover mx-8"
+              className="md:h-[54px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_5.svg"
               width={220}
               height={54}
             />
             <Image
-              className="h-[54px] object-cover mx-8"
+              className="md:h-[54px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_3.svg"
               width={160}
               height={54}
             />
             <Image
-              className="h-[54px] object-cover mx-8"
+              className="md:h-[54px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_2.svg"
               width={230}
@@ -85,15 +85,15 @@ const TechSection = () => {
         </div>
 
         <Image
-          className="md:w-6/12 w-11/12 md:mt-28 mt-40 object-cover"
+          className="md:w-6/12 w-11/12 md:mt-28 mt-28 object-cover"
           alt="Element shapes glowing"
           src="/Images/3D.png"
           width={800}
           height={600}
         />
 
-        <div className="absolute 2xl:top-[585px] sm:top-[400px] top-52 w-full flex justify-between md:px-8 px-4">
-          <h2 className=" text-white 2xl:text-8xl sm:text-5xl text-4xl 2xl:w-[400px] sm:w-[230px] w-[200px]">
+        <div className="absolute 2xl:top-[585px] sm:top-[400px] top-52 w-full hidden sm:flex justify-between md:px-8 px-4">
+          <h2 className="text-white 2xl:text-8xl sm:text-5xl text-4xl 2xl:w-[400px] sm:w-[230px] w-[200px]">
             Tech moves fast.
           </h2>
 
@@ -102,7 +102,13 @@ const TechSection = () => {
           </h2>
         </div>
 
-        <p className="mt-20 text-white md:text-xl text-center md:w-10/12 md:leading-[34px] mx-auto px-4 md:px-0">
+         <h2 className="text-white text-4xl sm:w-[230px] md:hidden mt-16">
+            Tech moves fast.
+            <br />
+            We move faster.
+          </h2>
+
+        <p className="roboto mt-6 text-white md:text-xl text-center md:w-10/12 md:leading-[34px] mx-auto px-4 md:px-0">
           At Orbytx, we build, grow, and scale projects with a full suite of
           services; combining development, marketing, and strategic execution
           under one roof. Whether you&apos;re launching a new platform, scaling
@@ -115,28 +121,28 @@ const TechSection = () => {
         {/* Desktop layout */}
         <div className="hidden 2xl:flex justify-center items-center space-x-16 md:mt-28 mt-14">
           <Image
-            className="h-36 object-cover"
+            className="h-36 object-contain"
             alt="Page asset"
             src="/Images/TB_4.svg"
             width={252}
             height={150}
           />
           <Image
-            className="h-36 object-cover"
+            className="h-36 object-contain"
             alt="Page asset"
             src="/Images/TB_3.svg"
             width={235}
             height={150}
           />
           <Image
-            className="h-36 object-cover"
+            className="h-36 object-contain"
             alt="Page asset"
             src="/Images/TB_2.svg"
             width={236}
             height={150}
           />
           <Image
-            className="h-[143px] object-cover"
+            className="h-[143px] object-contain"
             alt="Page asset"
             src="/Images/TB_1.svg"
             width={322}
@@ -148,28 +154,28 @@ const TechSection = () => {
         <div className="2xl:hidden mt-16 overflow-hidden">
           <Marquee speed={30} gradient={false} pauseOnHover={true}>
             <Image
-              className="h-36 object-cover mx-8"
+              className="md:h-36 h-24 object-contain mx-8"
               alt="Page asset"
               src="/Images/TB_4.svg"
               width={252}
               height={150}
             />
             <Image
-              className="h-36 object-cover mx-8"
+              className="md:h-36 h-24 object-contain mx-8"
               alt="Page asset"
               src="/Images/TB_3.svg"
               width={235}
               height={150}
             />
             <Image
-              className="h-36 object-cover mx-8"
+              className="md:h-36 h-24 object-contain mx-8"
               alt="Page asset"
               src="/Images/TB_2.svg"
               width={236}
               height={150}
             />
             <Image
-              className="h-[143px] object-cover mx-8"
+              className="md:h-[143px] h-[95px] object-contain mx-8"
               alt="Page asset"
               src="/Images/TB_1.svg"
               width={322}

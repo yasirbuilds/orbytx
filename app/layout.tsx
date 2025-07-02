@@ -3,6 +3,7 @@ import "./globals.css";
 import { ScrollProvider } from "./context/ScrollContext";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
+import { AOSInit } from "./components/animations/aos";
 
 export const metadata: Metadata = {
   title: "Orbytx - Built to Execute, Structured to Scale | Web2, Web3 & AI Development",
@@ -19,6 +20,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ScrollProvider>
+          <AOSInit />
           <Header />
           {children}
           <Footer />
