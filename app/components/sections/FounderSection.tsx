@@ -3,7 +3,7 @@ import React from "react";
 
 const FounderSection = () => {
   return (
-    <section className="relative w-full md:h-[1050px]" id="founder">
+    <section className="relative w-full md:h-[1050px] overflow-hidden" id="founder">
       <div className="md:px-10 px-4 h-full flex flex-col 2xl:flex-row">
         <div className="2xl:w-1/2 2xl:pt-28 pt-14">
           <h2 className=" text-[#303030] 2xl:text-7xl sm:text-5xl text-4xl" data-aos="fade-down">The Founder</h2>

@@ -65,7 +65,7 @@ const ExecutionSection = () => {
         <Image
           className="mx-auto md:w-[44%] w-full smooth-float drop-shadow-2xl"
           alt="Element"
-          src="/Images/Orb_exe.png"
+          src="/Images/Exe_Ring.png"
           width={800}
           height={600}
         />

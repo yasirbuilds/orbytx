@@ -49,17 +49,22 @@ const HeroSection = () => {
 
   useEffect(() => {
     if (isVisible) {
+      const timers: NodeJS.Timeout[] = [];
+
       stats.forEach((stat, index) => {
         if (stat.number !== null) {
-          const duration = 2000; // 2 seconds
-          const steps = 60;
+          const duration = 1500; // Reduced to 1.5 seconds
+          const steps = 100; // Increased steps for smoother animation
           const increment = stat.number / steps;
           let currentStep = 0;
 
           const timer = setInterval(() => {
             currentStep++;
+            // Use easing function for smoother animation
+            const progress = currentStep / steps;
+            const easedProgress = 1 - Math.pow(1 - progress, 3); // ease-out cubic
             const currentValue = Math.min(
-              Math.floor(increment * currentStep),
+              Math.floor(stat.number * easedProgress),
               stat.number
             );
 
@@ -73,22 +78,29 @@ const HeroSection = () => {
               clearInterval(timer);
             }
           }, duration / steps);
+
+          timers.push(timer);
         }
       });
+
+      // Cleanup function
+      return () => {
+        timers.forEach((timer) => clearInterval(timer));
+      };
     }
   }, [isVisible]);
 
   return (
-    <section className="relative w-full 2xl:h-[2049px] h-[1150px] sm:h-[1750px] overflow-hidden">
-      <div className="absolute w-full 2xl:h-[2049px] h-[1150px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
-        <div className="absolute top-0 left-0 w-full h-[1150px]">
+    <section className="relative w-full 2xl:h-[1749px] h-[1150px] sm:h-[1750px] overflow-hidden">
+      <div className="absolute w-full 2xl:h-[1749px] h-[1150px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
+        {/* <div className="absolute top-0 left-0 w-full h-[1150px]">
           <Image
             src="/rectangle-2.png"
             alt="Rectangle"
             fill
             className="object-cover"
           />
-        </div>
+        </div> */}
 
         <div className="absolute w-full h-[1150px] top-0 left-0 bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center opacity-40" />
 
@@ -126,25 +138,25 @@ const HeroSection = () => {
       {/* Animated Image - Increased z-index and positioned strategically */}
       <div className="absolute top-32 md:top-28 left-1/2 -translate-x-1/2 md:w-[350px] md:h-[350px] w-[250px] h-[250px] z-40 smooth-float">
         <Image
-          src="/Images/Orbit_Animate_.png"
+          src="/Images/Orb_anima.png"
           alt="Rectangle"
           fill
-          className="object-cover opacity-80"
+          className="object-cover opacity-50"
           priority
         />
       </div>
 
       {/* 3D Graphics */}
-      <div className="absolute 2xl:w-5/12 sm:w-8/12 w-full 2xl:h-[800px] sm:h-[650px] h-[400px] 2xl:bottom-[280px] sm:bottom-[390px] bottom-[700px] left-1/2 -translate-x-1/2 z-10 hidden md:block">
+      {/* <div className="absolute 2xl:w-5/12 sm:w-8/12 w-full 2xl:h-[800px] sm:h-[650px] h-[400px] 2xl:bottom-[280px] sm:bottom-[390px] bottom-[700px] left-1/2 -translate-x-1/2 z-10 hidden md:block">
         <Image
           src="/Images/Hero_Orbit_.png"
           alt="Artboard copy"
           fill
           className="object-cover"
         />
-      </div>
+      </div> */}
 
-      <div className="absolute top-[1378px] left-0 w-full h-[671px] hidden 2xl:block">
+      <div className="absolute top-[1078px] left-0 w-full h-[671px] hidden 2xl:block">
         <Image src="/ellipse-2.png" alt="Ellipse" fill className="w-full" />
       </div>
 
