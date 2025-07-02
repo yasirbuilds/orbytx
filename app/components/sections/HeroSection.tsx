@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Marquee from "react-fast-marquee";
 
 const stats = [
   {
@@ -17,8 +18,8 @@ const stats = [
 
 const HeroSection = () => {
   return (
-    <section className="relative w-full h-[2049px]">
-      <div className="absolute w-full h-[2049px] bg-[linear-gradient(135deg,rgba(122,0,255,1)_0%,rgba(0,246,255,1)_100%)]">
+    <section className="relative w-full 2xl:h-[2049px] h-[1850px] sm:h-[1750px] overflow-hidden">
+      <div className="absolute w-full 2xl:h-[2049px] h-[1850px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
         <div className="absolute top-0 left-0 w-full h-[1150px]">
           <Image
             src="/rectangle-2.png"
@@ -28,9 +29,9 @@ const HeroSection = () => {
           />
         </div>
 
-        <div className="absolute w-full h-[1150px] top-0 left-0 bg-[linear-gradient(180deg,rgba(0,0,0,1)_0%,rgba(0,0,0,0)_100%)] opacity-40" />
+        <div className="absolute w-full h-[1150px] top-0 left-0 bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center opacity-40" />
 
-        <div className="absolute h-[619px] top-[520px] left-1/2 -translate-x-1/2 w-full">
+        <div className="absolute h-[619px] md:top-[520px] top-[600px] left-1/2 -translate-x-1/2 w-full">
           <Image
             src="/artboard-1-copy-7-4x-3.png"
             alt="Artboard copy"
@@ -44,12 +45,12 @@ const HeroSection = () => {
       </div>
 
       {/* Hero Content */}
-      <div className="absolute top-[201px] left-0 w-full text-center">
-        <p className="text-white md:text-6xl text-3xl">Built to Execute.</p>
-        <h1 className="text-white md:text-8xl text-4xl">
+      <div className="absolute top-[201px] left-0 w-full text-center px-4 md:px-0">
+        <p className="text-white 2xl:text-6xl sm:text-4xl text-3xl">Built to Execute.</p>
+        <h1 className="text-white 2xl:text-8xl sm:text-6xl text-4xl mt-2 md:mt-0">
           Structured to Scale.
         </h1>
-        <p className="text-white text-xl md:w-7/12 mx-auto mt-8 leading-[35px]">
+        <p className="text-white md:text-xl text-lg 2xl:w-7/12 mx-auto mt-8 md:leading-[35px] leading-[30px]">
           Orbytx delivers integrated execution across marketing, development,
           influencer strategy, public relations, design and content production.
         </p>
@@ -60,7 +61,7 @@ const HeroSection = () => {
       </div>
 
       {/* 3D Graphics */}
-      <div className="absolute w-5/12 h-[800px] bottom-[280px] left-1/2 -translate-x-1/2">
+      <div className="absolute 2xl:w-5/12 sm:w-8/12 w-full 2xl:h-[800px] sm:h-[650px] h-[400px] 2xl:bottom-[280px] sm:bottom-[390px] bottom-[700px] left-1/2 -translate-x-1/2">
         <Image
           src="/Images/Hero_Orbit_.png"
           alt="Artboard copy"
@@ -69,11 +70,12 @@ const HeroSection = () => {
         />
       </div>
 
-      <div className="absolute top-[1378px] left-0 w-full h-[671px]">
+      <div className="absolute top-[1378px] left-0 w-full h-[671px] hidden 2xl:block">
         <Image src="/ellipse-2.png" alt="Ellipse" fill className="w-full" />
       </div>
 
-      <div className="absolute bottom-[684px] left-0 w-full flex justify-center">
+      {/* Desktop Stat Images */}
+      <div className="absolute bottom-[684px] left-0 w-full justify-center hidden 2xl:flex">
         <div className="absolute left-[250px] w-[220px] h-[300px]">
           <Image src="/Images/Stat_1.png" alt="Image" fill className="" />
         </div>
@@ -83,7 +85,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-20 left-0 w-full flex justify-between px-10">
+      <div className="absolute bottom-20 left-0 w-full justify-between px-10 hidden 2xl:flex">
         <div className="relative w-[220px] h-[300px]">
           <Image src="/Images/Stat_2.png" alt="Image" fill className="object-" />
         </div>
@@ -93,12 +95,30 @@ const HeroSection = () => {
         </div>
       </div>
 
+      {/* Mobile Stat Images Marquee */}
+      <div className="absolute bottom-[400px] sm:bottom-[200px] left-0 w-full 2xl:hidden">
+        <Marquee speed={50} gradient={false} pauseOnHover={true}>
+          <div className="mx-4 w-[180px] h-[240px] relative">
+            <Image src="/Images/Stat_1.png" alt="Image" fill className="object-contain" />
+          </div>
+          <div className="mx-4 w-[180px] h-[240px] relative">
+            <Image src="/Images/Stat_2.png" alt="Image" fill className="object-contain" />
+          </div>
+          <div className="mx-4 w-[180px] h-[240px] relative">
+            <Image src="/Images/Stat_3.png" alt="Image" fill className="object-contain" />
+          </div>
+          <div className="mx-4 w-[180px] h-[240px] relative">
+            <Image src="/Images/Stat_4.png" alt="Image" fill className="object-contain" />
+          </div>
+        </Marquee>
+      </div>
+
       {/* Stats */}
-      <div className="absolute bottom-[60px] left-0 w-full flex justify-center space-x-24">
+      <div className="absolute bottom-[60px] md:left-0 left-4 w-full flex flex-col md:flex-row justify-center 2xl:space-x-24 gap-10 2xl:gap-0">
         {stats.map((stat, index) => (
           <div key={index} className="text-white">
-            <h3 className="md:text-4xl">{stat.value}</h3>
-            <p className="font-medium md:text-xl mt-2">{stat.description}</p>
+            <h3 className="2xl:text-4xl sm:text-3xl text-2xl">{stat.value}</h3>
+            <p className="font-medium 2xl:text-xl text-lg mt-2">{stat.description}</p>
           </div>
         ))}
       </div>

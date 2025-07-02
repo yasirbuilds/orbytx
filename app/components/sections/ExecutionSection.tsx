@@ -40,20 +40,37 @@ const executionPoints = [
 const ExecutionSection = () => {
   return (
     <section className="relative w-full pt-20 bg-[url('/Images/ex-bg.png')] bg-cover bg-center overflow-hidden">
-      <h2 className=" text-white text-6xl text-center leading-[74px] md:w-7/12 mx-auto">
+      <h2 className="text-white 2xl:text-6xl sm:text-5xl text-4xl text-center md:leading-[74px] leading-[50px] 2xl:w-7/12 sm:w-11/12 mx-auto px-4 md:px-0">
         Your execution journey starts here. Let&apos;s craft something extraordinary.
       </h2>
 
+      {/* Mobile points list - visible only on mobile */}
+      <div className="2xl:hidden mt-16 px-6 space-y-6">
+        {executionPoints.map((point, index) => (
+          <div key={index} className="flex items-start gap-4">
+            <Image
+              className="w-[24px] h-[24px] flex-shrink-0 mt-1"
+              alt="Icon"
+              src="/Images/E_Arrow_R.svg"
+              width={24}
+              height={24}
+            />
+            <p className="text-white leading-[25px]">{point.description}</p>
+          </div>
+        ))}
+      </div>
+
       <div className="relative mt-20 px-10">
         <Image
-          className="mx-auto w-[44%]"
+          className="mx-auto md:w-[44%] w-full"
           alt="Element"
           src="/Images/Exe_Img.png"
           width={800}
           height={600}
         />
 
-        <div className="absolute -top-5 w-[78%] left-1/2 -translate-x-1/2 flex justify-between">
+        {/* Desktop absolute positioned points - hidden on mobile */}
+        <div className="hidden absolute -top-5 w-[78%] left-1/2 -translate-x-1/2 2xl:flex justify-between">
           <div className="flex items-start">
             <div className="text-right mr-4">
               <p className=" text-white  leading-[25px] md:w-[380px]">
@@ -85,7 +102,7 @@ const ExecutionSection = () => {
           </div>
         </div>
 
-        <div className="absolute top-[120px] w-[88%] left-1/2 -translate-x-1/2 flex justify-between">
+        <div className="hidden absolute top-[120px] w-[88%] left-1/2 -translate-x-1/2 2xl:flex justify-between">
           <div className="flex items-start">
             <div className="text-right mr-4">
               <p className=" text-white  leading-[25px] md:w-[300px]">
@@ -117,7 +134,7 @@ const ExecutionSection = () => {
           </div>
         </div>
 
-        <div className="absolute top-[230px] w-[90%] left-1/2 -translate-x-1/2 flex justify-between">
+        <div className="hidden absolute top-[230px] w-[90%] left-1/2 -translate-x-1/2 2xl:flex justify-between">
           <div className="flex items-start">
             <div className="text-right mr-4">
               <p className=" text-white  leading-[25px] md:w-[250px]">

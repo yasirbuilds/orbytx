@@ -5,11 +5,11 @@ const TechSection = () => {
   return (
     <section className="relative w-full h-[1900px" id="about-tech">
       <div className="h-[597px] bg-[linear-gradient(180deg,rgba(113,18,255,1)_0%,rgba(24,0,61,1)_100%)]" />
-      <div className="h-[1100px] bg-[#18003d]" />
+      <div className="2xl:h-[1100px] sm:h-[750px]  h-[700px] bg-[#18003d]" />
 
-      <div className="absolute top-0 w-full h-full flex flex-col items-center">
+      <div className="absolute top-0 w-full h-full flex flex-col items-center overflow-hidden">
         {/* Partner Logos */}
-        <div className="mt-[140px]">
+        <div className="md:mt-[140px] mt-20">
           <Marquee speed={50} gradient={false} pauseOnHover={true}>
             <Image
               className="h-[54px] object-cover mx-8"
@@ -85,24 +85,24 @@ const TechSection = () => {
         </div>
 
         <Image
-          className="w-6/12 mt-28 object-cover"
+          className="md:w-6/12 w-11/12 md:mt-28 mt-40 object-cover"
           alt="Element shapes glowing"
           src="/Images/3D.png"
           width={800}
           height={600}
         />
 
-        <div className="absolute top-[585px] w-full flex justify-between px-8">
-          <h2 className=" text-white md:text-8xl text-4xl max-w-[400px]">
+        <div className="absolute 2xl:top-[585px] sm:top-[400px] top-52 w-full flex justify-between md:px-8 px-4">
+          <h2 className=" text-white 2xl:text-8xl sm:text-5xl text-4xl 2xl:w-[400px] sm:w-[230px] w-[200px]">
             Tech moves fast.
           </h2>
 
-          <h2 className=" text-white md:text-8xl text-4xl max-w-[400px] text-right">
+          <h2 className=" text-white 2xl:text-8xl sm:text-5xl text-4xl 2xl:w-[400px] sm:w-[230px] w-[160px] text-right">
             We move faster.
           </h2>
         </div>
 
-        <p className="mt-20 text-white md:text-xl text-center md:w-10/12 leading-[34px] mx-auto">
+        <p className="mt-20 text-white md:text-xl text-center md:w-10/12 md:leading-[34px] mx-auto px-4 md:px-0">
           At Orbytx, we build, grow, and scale projects with a full suite of
           services; combining development, marketing, and strategic execution
           under one roof. Whether you&apos;re launching a new platform, scaling
@@ -112,7 +112,8 @@ const TechSection = () => {
           You don&apos;t need an agency. You need an execution partner.
         </p>
 
-        <div className="flex justify-center space-x-16 mt-28">
+        {/* Desktop layout */}
+        <div className="hidden 2xl:flex justify-center items-center space-x-16 md:mt-28 mt-14">
           <Image
             className="h-36 object-cover"
             alt="Page asset"
@@ -141,6 +142,40 @@ const TechSection = () => {
             width={322}
             height={150}
           />
+        </div>
+
+        {/* Mobile marquee layout */}
+        <div className="2xl:hidden mt-16 overflow-hidden">
+          <Marquee speed={30} gradient={false} pauseOnHover={true}>
+            <Image
+              className="h-36 object-cover mx-8"
+              alt="Page asset"
+              src="/Images/TB_4.svg"
+              width={252}
+              height={150}
+            />
+            <Image
+              className="h-36 object-cover mx-8"
+              alt="Page asset"
+              src="/Images/TB_3.svg"
+              width={235}
+              height={150}
+            />
+            <Image
+              className="h-36 object-cover mx-8"
+              alt="Page asset"
+              src="/Images/TB_2.svg"
+              width={236}
+              height={150}
+            />
+            <Image
+              className="h-[143px] object-cover mx-8"
+              alt="Page asset"
+              src="/Images/TB_1.svg"
+              width={322}
+              height={150}
+            />
+          </Marquee>
         </div>
       </div>
     </section>

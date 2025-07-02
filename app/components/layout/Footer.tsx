@@ -13,16 +13,16 @@ const Footer = () => {
     <div className="bg-[#0B001B] flex flex-col items-center pt-16">
       <Link href="/">
         <Image
-          className="w-[700px]"
+          className="md:w-[700px] w-full"
           alt="Artboard copy"
-          src="/Images/logo.svg"
+          src="/Images/logo_F.svg"
           width={800}
           height={200}
         />
       </Link>
 
-      <div className="relative -top-12 -right-64">
-        <p className=" text-white text-sm w-[200px] mx-auto">
+      <div className="relative md:-top-12 md:-right-64 my-6 md:my-0">
+        <p className=" text-white text-sm w-[200px] mx-auto text-center md:text-start">
           Orbytx Execution Across Web2, Web3 and AI
         </p>
       </div>
@@ -33,7 +33,7 @@ const Footer = () => {
 
         <h2 className=" text-white md:text-6xl text-4xl">Ready to Scale.</h2>
 
-        <p className=" text-white text-xl mt-6 leading-[37px] md:w-[700px]">
+        <p className=" text-white md:text-xl text-lg px-4 md:px-0 mt-6 leading-[37px] md:w-[700px]">
           If your team is building with urgency, structure and long-term vision,
           Orbytx is ready to power your execution layer.
         </p>
@@ -55,7 +55,7 @@ const Footer = () => {
         </div>
       </Link>
 
-      <nav className="flex space-x-10 mt-28">
+      <nav className="flex flex-wrap px-4 md:px-0 md:gap-10 gap-6 justify-center mt-28">
         {navItems.map((item, index) => (
           <Link
             key={index}

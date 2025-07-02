@@ -86,8 +86,14 @@ html {
   min-width: 0;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1200px) {
   .embla__slide {
-    flex: 0 0 29.25%; /* Shows 3.2 cards on desktop (100/3.2 = 31.25%) */
+    flex: 0 0 29.25%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .embla__slide {
+    flex: 0 0 50%;
   }
 }

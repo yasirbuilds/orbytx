@@ -20,12 +20,12 @@ const features = [
 ];
 const FeatureSection = () => {
   return (
-    <div className="py-16 px-[122px] bg-[#18003D]">
-      <div className="flex flex-col md:flex-row justify-between gap-14">
+    <div className="py-16 2xl:px-[122px] px-4 bg-[#18003D]">
+      <div className="flex flex-col md:flex-row justify-between 2xl:gap-14 gap-8">
         {features.map((feature, index) => (
           <div key={index} className="text-white">
-            <h3 className="md:text-2xl">{feature.title}</h3>
-            <p className="text-base mt-3 leading-[27px]">
+            <h3 className="md:text-2xl text-2xl">{feature.title}</h3>
+            <p className="mt-3 leading-[27px]">
               {feature.description}
             </p>
           </div>
