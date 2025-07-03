@@ -61,11 +61,11 @@ const ExecutionSection = () => {
         ))}
       </div>
 
-      <div className="relative mt-20 px-10">
+      <div className="relative md:mt-24 mt-12 px-10">
         <Image
           className="mx-auto md:w-[44%] w-full smooth-float drop-shadow-2xl"
           alt="Element"
-          src="/Images/Exe_Ring.png"
+          src="/Images/Exe_F.webp"
           width={800}
           height={600}
         />

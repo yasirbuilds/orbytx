@@ -91,16 +91,16 @@ const HeroSection = () => {
   }, [isVisible]);
 
   return (
-    <section className="relative w-full 2xl:h-[1200px] h-[1150px] sm:h-[1750px] overflow-hidden">
-      <div className="absolute w-full 2xl:h-[1200px] h-[1150px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
-        {/* <div className="absolute top-0 left-0 w-full h-[1150px]">
+    <section className="relative w-full 2xl:h-[1700px] h-[1150px] sm:h-[1750px] overflow-hidden">
+      <div className="absolute w-full 2xl:h-[1700px] h-[1150px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
+         <div className="absolute top-0 left-0 w-full h-[1150px]">
           <Image
             src="/rectangle-2.png"
             alt="Rectangle"
             fill
             className="object-cover"
           />
-        </div> */}
+        </div> 
 
         <div className="absolute w-full h-[1150px] top-0 left-0 bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center opacity-40" />
 
@@ -156,12 +156,12 @@ const HeroSection = () => {
         />
       </div> */}
 
-      <div className="absolute top-[1078px] left-0 w-full h-[671px] hidden 2xl:bloc">
+      <div className="absolute top-[1078px] left-0 w-full h-[671px] hidden 2xl:block">
         <Image src="/ellipse-2.png" alt="Ellipse" fill className="w-full" />
       </div>
 
       {/* Desktop Stat Images */}
-      <div className="absolute bottom-[684px] left-0 w-full justify-center hidden 2xl:fle">
+      <div className="absolute bottom-[684px] left-0 w-full justify-center hidden 2xl:flex">
         <div className="absolute left-[250px] w-[220px] h-[300px]">
           <Image src="/Images/Stat_1.png" alt="Image" fill className="" />
         </div>
@@ -176,7 +176,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-20 left-0 w-full justify-between px-10 hidden 2xl:fle">
+      <div className="absolute bottom-20 left-0 w-full justify-between px-10 hidden 2xl:flex">
         <div className="relative w-[220px] h-[300px]">
           <Image
             src="/Images/Stat_2.png"

@@ -12,70 +12,70 @@ const TechSection = () => {
         <div className="md:mt-[140px] mt-20">
           <Marquee speed={50} gradient={false} pauseOnHover={true}>
             <Image
-              className="md:h-[54px] h-9 object-contain mx-8"
+              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
               alt="Okx"
               src="/Images/TC_1.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:h-[54px] h-9 object-contain mx-8"
+              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_4.svg"
               width={230}
               height={54}
             />
             <Image
-              className="md:h-[54px] h-9 object-contain mx-8"
+              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_5.svg"
               width={220}
               height={54}
             />
             <Image
-              className="md:h-[54px] h-9 object-contain mx-8"
+              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_3.svg"
               width={160}
               height={54}
             />
             <Image
-              className="md:h-[54px] h-9 object-contain mx-8"
+              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_2.svg"
               width={230}
               height={100}
             />
             <Image
-              className="md:h-[54px] h-9 object-contain mx-8"
+              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
               alt="Okx"
               src="/Images/TC_1.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:h-[54px] h-9 object-contain mx-8"
+              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_4.svg"
               width={230}
               height={54}
             />
             <Image
-              className="md:h-[54px] h-9 object-contain mx-8"
+              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_5.svg"
               width={220}
               height={54}
             />
             <Image
-              className="md:h-[54px] h-9 object-contain mx-8"
+              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_3.svg"
               width={160}
               height={54}
             />
             <Image
-              className="md:h-[54px] h-9 object-contain mx-8"
+              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
               alt="Output"
               src="/Images/TC_2.svg"
               width={230}
@@ -102,11 +102,11 @@ const TechSection = () => {
           </h2>
         </div>
 
-         <h2 className="text-white text-4xl sm:w-[230px] md:hidden mt-16">
-            Tech moves fast.
-            <br />
-            We move faster.
-          </h2>
+        <h2 className="text-white text-4xl sm:w-[230px] md:hidden mt-16">
+          Tech moves fast.
+          <br />
+          We move faster.
+        </h2>
 
         <p className="roboto mt-6 text-white md:text-xl text-center md:w-10/12 md:leading-[34px] mx-auto px-4 md:px-0">
           At Orbytx, we build, grow, and scale projects with a full suite of

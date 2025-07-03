@@ -104,11 +104,7 @@ const ServiceSection = () => {
 
                     {service.bgImage && (
                       <Image
-                        className={`absolute right-0 top-[30px] ${
-                          index % 2 === 0
-                            ? "h-[400px] w-[200px]"
-                            : "h-[260px] w-[120px]"
-                        }`}
+                        className={`absolute right-0 top-[30px] h-[400px] w-[200px]`}
                         alt="Background"
                         src={service.bgImage}
                         width={200}
