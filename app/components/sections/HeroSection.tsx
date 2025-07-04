@@ -15,7 +15,7 @@ const stats = [
     value: "Elite Engineers",
     number: null,
     suffix: "Elite Engineers",
-    description: "Scalable Solutions.",
+    description: "Scalable Solutions",
   },
   {
     value: "50+ Projects",
@@ -119,13 +119,13 @@ const HeroSection = () => {
 
       {/* Hero Content - Reduced z-index */}
       <div className="absolute top-[201px] left-0 w-full text-center px-4 md:px-0 z-0 ">
-        <h1 className="text-white 2xl:text-6xl sm:text-4xl text-3xl opacity-100">
-          Built to Execute.
+        <p className="text-white 2xl:text-6xl sm:text-4xl text-3xl opacity-100 uppercase tracking-[0.1rem]">
+          Built to <span className="2xl:text-6xl sm:text-4xl text-3xl ">Execute</span>
+        </p>
+        <h1 className="text-white 2xl:text-6xl sm:text-4xl text-4xl md:mt-0 opacity-100 uppercase mt-1 ">
+          Structured to <span className="2xl:text-6xl sm:text-4xl text-4xl ">Scale</span>
         </h1>
-        <h1 className="text-white 2xl:text-8xl sm:text-6xl text-4xl mt-2 md:mt-0 opacity-100">
-          Structured to Scale.
-        </h1>
-        <p className="roboto text-white md:text-xl text-lg 2xl:w-7/12 mx-auto mt-8 md:leading-[35px] leading-[30px]">
+        <p className="roboto px-7 text-white md:text-xl text-lg 2xl:w-8/12 mx-auto mt-8 md:leading-[35px] leading-[30px]">
           Orbytx delivers integrated execution across marketing, development,
           influencer strategy, public relations, design and content production.
         </p>
@@ -136,7 +136,7 @@ const HeroSection = () => {
       </div>
 
       {/* Animated Image - Increased z-index and positioned strategically */}
-      <div className="absolute top-32 md:top-28 left-1/2 -translate-x-1/2 md:w-[350px] md:h-[350px] w-[250px] h-[250px] z-40 smooth-float">
+      {/* <div className="absolute top-32 md:top-28 left-1/2 -translate-x-1/2 md:w-[350px] md:h-[350px] w-[250px] h-[250px] z-40 smooth-float">
         <Image
           src="/Images/Orb_anima.png"
           alt="Rectangle"
@@ -144,7 +144,7 @@ const HeroSection = () => {
           className="object-cover opacity-60"
           priority
         />
-      </div>
+      </div> */}
 
       {/* 3D Graphics */}
       {/* <div className="absolute 2xl:w-5/12 sm:w-8/12 w-full 2xl:h-[800px] sm:h-[650px] h-[400px] 2xl:bottom-[280px] sm:bottom-[390px] bottom-[700px] left-1/2 -translate-x-1/2 z-10 hidden md:block">

@@ -49,6 +49,17 @@ h3 {
   font-family: "Roboto-Regular", sans-serif !important;
 }
 
+@font-face {
+  font-family: "NotoSerif-Medium";
+  src: url("/Fonts/NotoSerif-Medium.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+.noto {
+  font-family: "NotoSerif-Medium", sans-serif !important;
+}
+
 /*  */
 
 *::-webkit-scrollbar {
