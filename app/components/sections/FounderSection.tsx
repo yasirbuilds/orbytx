@@ -9,7 +9,7 @@ const FounderSection = () => {
           <h2 className=" text-[#6E6868] 2xl:text-7xl sm:text-5xl text-4xl" data-aos="fade-down">The Founder</h2>
 
           <p className="  text-[#6E6868] md:text-xl text-lg mt-7 roboto" data-aos="fade-right">
-            Andres Meneses is a Colombian serial entrepreneur and speaker,
+            <span className="font-bold ">Andres Meneses</span> is a Colombian serial entrepreneur and speaker,
             recognized as one of Arabian Business&apos;s Top 10 People in Crypto and
             one of Entrepreneur Magazine&apos;s Top 100 Entrepreneurs in the Middle
             East.;

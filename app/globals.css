@@ -22,7 +22,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Montserrat-Medium", sans-serif !important;
+  font-family: "Manrope-ExtraLight", sans-serif !important;
 }
 
 @font-face {
@@ -35,7 +35,7 @@ body {
 h1,
 h2,
 h3 {
-  font-family: "Montserrat-Bold", sans-serif !important;
+  font-family: "Manrope-ExtraLight", sans-serif !important;
 }
 
 @font-face {
@@ -58,6 +58,22 @@ h3 {
 
 .noto {
   font-family: "NotoSerif-Medium", sans-serif !important;
+}
+
+@font-face {
+  font-family: "Manrope-ExtraLight";
+  src: url("/Fonts/Manrope-ExtraLight.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+.manrope {
+  font-family: "Manrope-ExtraLight", sans-serif !important;
+}
+
+
+.mont {
+  font-family: "Montserrat-Bold", sans-serif !important;
 }
 
 /*  */

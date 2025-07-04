@@ -91,7 +91,9 @@ const HeroSection = () => {
   }, [isVisible]);
 
   return (
-    <section className="relative w-full 2xl:h-[1700px] h-[1150px] sm:h-[1750px] overflow-hidden">
+    <section className="relative w-full 2xl:h-[1700px] h-[930px] sm:h-[1750px] overflow-hidden">
+      <div className="h-[597px] bg-[linear-gradient(180deg,rgba(113,18,255,1)_0%,rgba(24,0,61,1)_100%)]" />
+      <div className="2xl:h-[1100px] sm:h-[750px]  h-[650px] bg-[#18003d]" />
       <div className="absolute w-full 2xl:h-[1700px] h-[1150px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
          <div className="absolute top-0 left-0 w-full h-[1150px]">
           <Image
@@ -118,14 +120,14 @@ const HeroSection = () => {
       </div>
 
       {/* Hero Content - Reduced z-index */}
-      <div className="absolute top-[201px] left-0 w-full text-center px-4 md:px-0 z-0 ">
-        <p className="text-white 2xl:text-6xl sm:text-4xl text-3xl opacity-100 uppercase tracking-[0.1rem]">
+      <div className="absolute top-[160px] left-0 w-full text-center px-4 md:px-0 z-0 ">
+        <p className="text-white 2xl:text-6xl sm:text-4xl text-3xl opacity-100  tracking-[0.1rem] manrope font-bold">
           Built to <span className="2xl:text-6xl sm:text-4xl text-3xl ">Execute</span>
         </p>
-        <h1 className="text-white 2xl:text-6xl sm:text-4xl text-4xl md:mt-0 opacity-100 uppercase mt-1 ">
+        <h1 className="text-white 2xl:text-6xl sm:text-4xl text-4xl md:mt-0 opacity-100  mt-1 manrope font-bold">
           Structured to <span className="2xl:text-6xl sm:text-4xl text-4xl ">Scale</span>
         </h1>
-        <p className="roboto px-7 text-white md:text-xl text-lg 2xl:w-8/12 mx-auto mt-8 md:leading-[35px] leading-[30px]">
+        <p className="roboto px-7 text-white md:text-xl text-lg 2xl:w-8/12 mx-auto mt-8 md:leading-[35px] leading-[30px] manrope">
           Orbytx delivers integrated execution across marketing, development,
           influencer strategy, public relations, design and content production.
         </p>
@@ -155,6 +157,16 @@ const HeroSection = () => {
           className="object-cover"
         />
       </div> */}
+
+      <div className="absolute top-[530px] -right-72">
+        <Image
+                  className="md:w-6/12 w-8/12 object-cover"
+                  alt="Element shapes glowing"
+                  src="/Images/3D.png"
+                  width={800}
+                  height={600}
+                />
+      </div>
 
       <div className="absolute top-[1078px] left-0 w-full h-[671px] hidden 2xl:block">
         <Image src="/ellipse-2.png" alt="Ellipse" fill className="w-full" />
@@ -237,7 +249,7 @@ const HeroSection = () => {
       {/* Stats */}
       <div
         ref={statsRef}
-        className="absolute bottom-[60px] md:left-0 left-4 w-full flex flex-col md:flex-row justify-center 2xl:space-x-24 gap-10 2xl:gap-0"
+        className="absolute bottom-[50px] md:left-0 left-4 w-full flex flex-col md:flex-row justify-center 2xl:space-x-24 gap-10 2xl:gap-0"
       >
         {stats.map((stat, index) => (
           <div key={index} className="text-white">

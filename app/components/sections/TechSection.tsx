@@ -1,7 +1,43 @@
+"use client"
+
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
+import { useEffect, useState } from "react";
 
 const TechSection = () => {
+  // Typing animation for "Build Grow Scale"
+  const words = ["Build", "Grow", "Scale"];
+  const [currentWordIdx, setCurrentWordIdx] = useState(0);
+  const [displayed, setDisplayed] = useState("");
+  const [typing, setTyping] = useState(true);
+
+  useEffect(() => {
+    let timeout: NodeJS.Timeout;
+    const currentWord = words[currentWordIdx];
+
+    if (typing) {
+      if (displayed.length < currentWord.length) {
+        timeout = setTimeout(() => {
+          setDisplayed(currentWord.slice(0, displayed.length + 1));
+        }, 120);
+      } else {
+        timeout = setTimeout(() => setTyping(false), 800); // Pause after typing
+      }
+    } else {
+      if (displayed.length > 0) {
+        timeout = setTimeout(() => {
+          setDisplayed(currentWord.slice(0, displayed.length - 1));
+        }, 60);
+      } else {
+        timeout = setTimeout(() => {
+          setCurrentWordIdx((prev) => (prev + 1) % words.length);
+          setTyping(true);
+        }, 200);
+      }
+    }
+    return () => clearTimeout(timeout);
+  }, [displayed, typing, currentWordIdx, words]);
+
   return (
     <section className="relative w-full h-[1900px" id="about-tech">
       <div className="h-[597px] bg-[linear-gradient(180deg,rgba(113,18,255,1)_0%,rgba(24,0,61,1)_100%)]" />
@@ -85,7 +121,7 @@ const TechSection = () => {
         </div>
 
         <Image
-          className="md:w-6/12 w-11/12 md:mt-28 mt-28 object-cover"
+          className="md:w-6/12 w-11/12 md:mt-28 mt-2 object-cover"
           alt="Element shapes glowing"
           src="/Images/3D.png"
           width={800}
@@ -108,12 +144,12 @@ const TechSection = () => {
           We move faster.
         </h2>
 
-        <p className="roboto mt-6 text-white md:text-xl text-center md:w-10/12 md:leading-[34px] mx-auto px-4 md:px-0">
-          At Orbytx, we build, grow, and scale projects with a full suite of
-          services; combining development, marketing, and strategic execution
-          under one roof. Whether you&apos;re launching a new platform, scaling
-          growth operations, or driving adoption for a cutting-edge product, we
-          make sure your vision gets built, seen, and adopted.
+        <p className="mt-6 text-white md:text-xl text-center md:w-10/12 w-10/12 md:leading-[34px] mx-auto px-4 md:px-0">
+          At Orbytx we have a full suite of services; combining development,
+          marketing, and strategic execution under one roof. Whether you&apos;re
+          launching a new platform, scaling growth operations, or driving
+          adoption for a cutting-edge product, we make sure your vision gets
+          built, seen, and adopted.
           <br />
           You don&apos;t need an agency. You need an execution partner.
         </p>
@@ -182,6 +218,19 @@ const TechSection = () => {
               height={150}
             />
           </Marquee>
+        </div>
+
+        <div className="text-white text-lg text-center mt-16 italic mont">
+          <p>
+            At Orbytx we{" "}
+            <span
+              className="inline-block transition-all duration-300 ease-in-out text-[#14cfff] lowercase"
+              style={{ minWidth: 60, fontWeight: 600, letterSpacing: 1 }}
+            >
+              {displayed}
+              <span className="animate-pulse">|</span>
+            </span>
+          </p>
         </div>
       </div>
     </section>
