@@ -1,6 +1,6 @@
-"use client"
-import Image from "next/image"
-import { useState, useRef, useEffect } from "react"
+"use client";
+import Image from "next/image";
+import { useState, useRef, useEffect } from "react";
 import { Quote, Award, Users, TrendingUp, ArrowRight, Star } from "lucide-react"
 
 const achievements = [
@@ -130,9 +130,9 @@ const FounderSection = () => {
               }`}
             >
               <p className="text-lg text-gray-700 leading-relaxed">
-                Andres Meneses is a Colombian serial entrepreneur and speaker, recognized as one of Arabian Business's
+                Andres Meneses is a Colombian serial entrepreneur and speaker, recognized as one of Arabian Business&apos;s
                 <span className="font-semibold text-purple-600"> Top 10 People in Crypto</span> and one of Entrepreneur
-                Magazine's
+                Magazine&apos;s
                 <span className="font-semibold text-blue-600"> Top 100 Entrepreneurs in the Middle East</span>.
               </p>
 

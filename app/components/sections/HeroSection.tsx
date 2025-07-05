@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Marquee from "react-fast-marquee";
 import { useState, useEffect, useRef } from "react";
 import AnimatedBackground from "../animations/AnimatedBackground";
 import { Button } from "../global/Button";

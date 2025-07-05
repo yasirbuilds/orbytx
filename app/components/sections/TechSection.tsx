@@ -1,17 +1,17 @@
-"use client"
+"use client";
 
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
 import { useEffect, useState } from "react";
 
 const TechSection = () => {
-  // Typing animation for "Build Grow Scale"
-  const words = ["Build", "Grow", "Scale"];
   const [currentWordIdx, setCurrentWordIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [typing, setTyping] = useState(true);
 
   useEffect(() => {
+    // Typing animation for "Build Grow Scale"
+    const words = ["Build", "Grow", "Scale"];
     let timeout: NodeJS.Timeout;
     const currentWord = words[currentWordIdx];
 
@@ -36,10 +36,10 @@ const TechSection = () => {
       }
     }
     return () => clearTimeout(timeout);
-  }, [displayed, typing, currentWordIdx, words]);
+  }, [displayed, typing, currentWordIdx]);
 
   return (
-    <section className="relative w-full h-[1900px" id="about-tech">
+    <section className="relative w-full h-[1900px]" id="about-tech">
       <div className="h-[597px] bg-[linear-gradient(180deg,rgba(113,18,255,1)_0%,rgba(24,0,61,1)_100%)]" />
       <div className="2xl:h-[1100px] sm:h-[750px]  h-[650px] bg-[#18003d]" />
 
