@@ -93,7 +93,7 @@ const Header = () => {
 
       {/* Mobile Sidebar */}
       <div
-        className={`fixed top-0 right-0 h-full w-80 bg-gradient-to-br from-purple-900/95 via-blue-900/95 to-black/95 backdrop-blur-xl border-l border-white/20 shadow-2xl transform transition-all duration-500 ease-out z-50 2xl:hidden ${
+        className={`fixed top-0 right-0 h-full w-full bg-gradient-to-br from-[#7A00FF] via-[#7A00FF] to-[#00F6FF] backdrop-blur-xl border-l border-white/20 shadow-2xl transform transition-all duration-500 ease-out z-50 2xl:hidden ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -127,15 +127,15 @@ const Header = () => {
                 className="relative font-medium text-white text-2xl tracking-wide transition-all duration-300 hover:text-blue-300 hover:translate-x-2 group"
                 onClick={toggleMobileMenu}
               >
-                <span className="relative z-10">{item.name}</span>
+                <span className="relative z-10 font-extrabold uppercase">{item.name}</span>
                 <div className="absolute -left-4 top-1/2 w-2 h-2 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 transform -translate-y-1/2"></div>
               </Link>
             ))}
           </nav>
 
           {/* Mobile CTA Button */}
-          <div className="mt-auto mb-6">
-            <Button variant="primary" size="lg" onClick={toggleMobileMenu}>
+          <div className="w-full flex justify-center mt-auto">
+            <Button variant="primary" className="w-full" size="lg" onClick={toggleMobileMenu}>
               Let&apos;s Build
             </Button>
           </div>
