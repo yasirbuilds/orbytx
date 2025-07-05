@@ -10,7 +10,7 @@ export const Logo = ({ className }: LogoProps) => {
     <Link href="/">
       <Image
         className={className}
-        width={200}
+        width={120}
         height={200}
         src="/Images/Logo.svg"
         alt="logo"

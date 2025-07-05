@@ -93,32 +93,32 @@ const HeroSection = () => {
   }, [isVisible]);
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col justify-center overflow-hidden bg-gradient-to-br from-[#18003d] via-[#18003d] to-black"
+    <section className="relative backdrop-blur-md w-full min-h-screen flex flex-col justify-center overflow-hidden bg-gradient-to-br from-[#7A00FF] via-[#00F6FF] to-[#00F6FF]"
       id="home"
     >
       <AnimatedBackground />
-
-      <div className="flex flex-col p-4 md:pt-[200px] pt-[150px] items-center justify-center w-full h-full text-center px-4 relative gap-8">
+      <div className="absolute w-full h-full bg-[url('/bg-hero.png')] opacity-20 bg-cover bg-center" />
+      <div className="flex flex-col p-4 md:pt-[200px] pt-[100px] w-full h-full text-center px-4 relative gap-8 z-10">
         <div className="animate-fade-in-up">
           <h1 className="text-white uppercase font-bolg leading-tight tracking-wide">
-            <span className="block  md:text-6xl text-2xl mb-4 bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent animate-text-shimmer font-extrabold uppercase">
-              Built to Execute
+            <span className="block  md:text-8xl text-2xl mb-4 bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent animate-text-shimmer font-extrabold uppercase">
+              Built to Execute.
             </span>
-            <span className="block md:text-7xl text-3xl font-black bg-gradient-to-r from-purple-300 via-blue-300 to-cyan-300 bg-clip-text text-transparent uppercase tracking-wider">
-              Structured to Scale
+            <span className="block md:text-8xl text-3xl font-bold uppercase tracking-wider">
+              Structured to Scale.
             </span>
           </h1>
         </div>
 
         <div className="animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-          <p className="roboto text-white mx-auto text-lg md:w-8/12 manrope opacity-90">
+          <p className="text-white mx-auto text-2xl md:w-8/12 font-bold">
             Orbytx delivers integrated execution across marketing, development,
             influencer strategy, public relations, design and content production.
           </p>
         </div>
 
         <div className="animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-          <Button  >
+          <Button size="lg" variant="primary">
             Book Consultation
           </Button>
         </div>
@@ -129,7 +129,7 @@ const HeroSection = () => {
       {/* Stats */}
       <div
         ref={statsRef}
-        className="w-full p-8 flex flex-col md:flex-row justify-center 2xl:space-x-24 gap-10 2xl:gap-0"
+        className="w-full p-8  container mx-auto flex flex-col md:flex-row justify-between z-10 gap-10"
       >
         {stats.map((stat, index) => (
           <div key={index} className="text-white">
@@ -138,7 +138,7 @@ const HeroSection = () => {
                 ? `${counters[index]}${stat.suffix.replace(/^\d+/, "")}`
                 : stat.value}
             </h3>
-            <p className="font-medium 2xl:text-xl text-xl mt-2">
+            <p className="font-bold 2xl:text-xl text-xl mt-2">
               {stat.description}
             </p>
           </div>
