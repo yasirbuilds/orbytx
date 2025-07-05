@@ -46,8 +46,8 @@ const Footer = () => {
             Telegram
           </div>
           <Image
-            width={60}
-            height={60}
+            width={200}
+            height={200}
             className="absolute w-[60px] h-[60px] top-1.5 left-0 object-cover"
             alt="Telegram"
             src="/Images/telegram.png"
