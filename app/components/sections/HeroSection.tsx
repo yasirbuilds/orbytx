@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
 import { useState, useEffect, useRef } from "react";
+import AnimatedBackground from "../animations/AnimatedBackground";
+import { Button } from "../global/Button";
 
 const stats = [
   {
@@ -28,7 +30,12 @@ const stats = [
 const HeroSection = () => {
   const [counters, setCounters] = useState(stats.map(() => 0));
   const [isVisible, setIsVisible] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
   const statsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setIsLoaded(true);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -37,7 +44,7 @@ const HeroSection = () => {
           setIsVisible(true);
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.3 }
     );
 
     if (statsRef.current) {
@@ -53,16 +60,14 @@ const HeroSection = () => {
 
       stats.forEach((stat, index) => {
         if (stat.number !== null) {
-          const duration = 1500; // Reduced to 1.5 seconds
-          const steps = 100; // Increased steps for smoother animation
-
+          const duration = 2000;
+          const steps = 60;
           let currentStep = 0;
 
           const timer = setInterval(() => {
             currentStep++;
-            // Use easing function for smoother animation
             const progress = currentStep / steps;
-            const easedProgress = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+            const easedProgress = 1 - Math.pow(1 - progress, 4);
             const currentValue = Math.min(
               Math.floor(stat.number * easedProgress),
               stat.number
@@ -83,7 +88,6 @@ const HeroSection = () => {
         }
       });
 
-      // Cleanup function
       return () => {
         timers.forEach((timer) => clearInterval(timer));
       };
@@ -91,178 +95,119 @@ const HeroSection = () => {
   }, [isVisible]);
 
   return (
-    <section className="relative w-full 2xl:h-[1700px] h-[930px] sm:h-[1750px] overflow-hidden">
-      <div className="h-[597px] bg-[linear-gradient(180deg,rgba(113,18,255,1)_0%,rgba(24,0,61,1)_100%)]" />
-      <div className="2xl:h-[1100px] sm:h-[750px]  h-[650px] bg-[#18003d]" />
-      <div className="absolute w-full 2xl:h-[1700px] h-[1150px] sm:h-[1750px] bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center">
-         <div className="absolute top-0 left-0 w-full h-[1150px]">
-          <Image
-            src="/rectangle-2.png"
-            alt="Rectangle"
-            fill
-            className="object-cover"
-          />
-        </div> 
+    <section 
+      className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#18003d] via-[#18003d] to-black"
+      id="home"
+    >
+      <AnimatedBackground />
 
-        <div className="absolute w-full h-[1150px] top-0 left-0 bg-[url('/Images/Hero_BG.svg')] bg-cover bg-center opacity-40" />
-
-        <div className="absolute h-[619px] md:top-[520px] top-[600px] left-1/2 -translate-x-1/2 w-full">
-          <Image
-            src="/artboard-1-copy-7-4x-3.png"
-            alt="Artboard copy"
-            width={600}
-            height={619}
-            className="w-full"
-          />
-        </div>
-
-        <div className="absolute w-full h-[777px] top-[855px] left-0 rounded-[1352px/388.5px] blur-[79.85px] bg-[linear-gradient(135deg,rgba(122,0,255,1)_0%,rgba(0,246,255,1)_100%)]" />
-      </div>
-
-      {/* Hero Content - Reduced z-index */}
-      <div className="absolute top-[160px] left-0 w-full text-center px-4 md:px-0 z-0 ">
-        <p className="text-white 2xl:text-6xl sm:text-4xl text-3xl opacity-100  tracking-[0.1rem] manrope font-bold">
-          Built to <span className="2xl:text-6xl sm:text-4xl text-3xl ">Execute</span>
-        </p>
-        <h1 className="text-white 2xl:text-6xl sm:text-4xl text-4xl md:mt-0 opacity-100  mt-1 manrope font-bold">
-          Structured to <span className="2xl:text-6xl sm:text-4xl text-4xl ">Scale</span>
-        </h1>
-        <p className="roboto px-7 text-white md:text-xl text-lg 2xl:w-8/12 mx-auto mt-8 md:leading-[35px] leading-[30px] manrope">
-          Orbytx delivers integrated execution across marketing, development,
-          influencer strategy, public relations, design and content production.
-        </p>
-
-        <button className="roboto mt-12 bg-[#484ca480] rounded-full border border-solid border-white text-white text-xl px-12 py-3">
-          Book Consultation
-        </button>
-      </div>
-
-      {/* Animated Image - Increased z-index and positioned strategically */}
-      {/* <div className="absolute top-32 md:top-28 left-1/2 -translate-x-1/2 md:w-[350px] md:h-[350px] w-[250px] h-[250px] z-40 smooth-float">
-        <Image
-          src="/Images/Orb_anima.png"
-          alt="Rectangle"
-          fill
-          className="object-cover opacity-60"
-          priority
-        />
-      </div> */}
-
-      {/* 3D Graphics */}
-      {/* <div className="absolute 2xl:w-5/12 sm:w-8/12 w-full 2xl:h-[800px] sm:h-[650px] h-[400px] 2xl:bottom-[280px] sm:bottom-[390px] bottom-[700px] left-1/2 -translate-x-1/2 z-10 hidden md:block">
-        <Image
-          src="/Images/Hero_Orbit_.png"
-          alt="Artboard copy"
-          fill
-          className="object-cover"
-        />
-      </div> */}
-
-      <div className="absolute top-[530px] -right-72">
-        <Image
-                  className="md:w-6/12 w-8/12 object-cover"
-                  alt="Element shapes glowing"
-                  src="/Images/3D.png"
-                  width={800}
-                  height={600}
-                />
-      </div>
-
-      <div className="absolute top-[1078px] left-0 w-full h-[671px] hidden 2xl:block">
-        <Image src="/ellipse-2.png" alt="Ellipse" fill className="w-full" />
-      </div>
-
-      {/* Desktop Stat Images */}
-      <div className="absolute bottom-[684px] left-0 w-full justify-center hidden 2xl:flex">
-        <div className="absolute left-[250px] w-[220px] h-[300px]">
-          <Image src="/Images/Stat_1.png" alt="Image" fill className="" />
-        </div>
-
-        <div className="absolute right-[240px] w-[220px] h-[300px]">
-          <Image
-            src="/Images/Stat_3.png"
-            alt="Image"
-            fill
-            className="object-"
-          />
-        </div>
-      </div>
-
-      <div className="absolute bottom-20 left-0 w-full justify-between px-10 hidden 2xl:flex">
-        <div className="relative w-[220px] h-[300px]">
-          <Image
-            src="/Images/Stat_2.png"
-            alt="Image"
-            fill
-            className="object-"
-          />
-        </div>
-
-        <div className="relative w-[220px] h-[300px]">
-          <Image
-            src="/Images/Stat_4.png"
-            alt="Image"
-            fill
-            className="object-"
-          />
-        </div>
-      </div>
-
-      {/* Mobile Stat Images Marquee */}
-      <div className="absolute bottom-[400px] sm:bottom-[200px] left-0 w-full hidden">
-        <Marquee speed={50} gradient={false} pauseOnHover={true}>
-          <div className="mx-4 w-[180px] h-[240px] relative">
-            <Image
-              src="/Images/Stat_1.png"
-              alt="Image"
-              fill
-              className="object-contain"
-            />
+      {/* Main Hero Content */}
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-12 md:py-20 relative z-10">
+        {/* Hero Text Section */}
+        <div className="max-w-6xl mx-auto text-center space-y-8">
+          <div 
+            className="animate-fade-in-up"
+            style={{
+              opacity: isLoaded ? 1 : 0,
+              transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'all 0.8s ease-out'
+            }}
+          >
+            <h1 className="text-white font-bold leading-tight tracking-wide">
+              <span className="block text-2xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent animate-text-shimmer font-extrabold uppercase">
+                Built to Execute
+              </span>
+              <span className="block text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-black bg-gradient-to-r from-purple-300 via-blue-300 to-cyan-300 bg-clip-text text-transparent uppercase tracking-wider">
+                Structured to Scale
+              </span>
+            </h1>
           </div>
-          <div className="mx-4 w-[180px] h-[240px] relative">
-            <Image
-              src="/Images/Stat_2.png"
-              alt="Image"
-              fill
-              className="object-contain"
-            />
-          </div>
-          <div className="mx-4 w-[180px] h-[240px] relative">
-            <Image
-              src="/Images/Stat_3.png"
-              alt="Image"
-              fill
-              className="object-contain"
-            />
-          </div>
-          <div className="mx-4 w-[180px] h-[240px] relative">
-            <Image
-              src="/Images/Stat_4.png"
-              alt="Image"
-              fill
-              className="object-contain"
-            />
-          </div>
-        </Marquee>
-      </div>
 
-      {/* Stats */}
-      <div
-        ref={statsRef}
-        className="absolute bottom-[50px] md:left-0 left-4 w-full flex flex-col md:flex-row justify-center 2xl:space-x-24 gap-10 2xl:gap-0"
-      >
-        {stats.map((stat, index) => (
-          <div key={index} className="text-white">
-            <h3 className="2xl:text-4xl text-3xl">
-              {stat.number !== null
-                ? `${counters[index]}${stat.suffix.replace(/^\d+/, "")}`
-                : stat.value}
-            </h3>
-            <p className="font-medium 2xl:text-xl text-xl mt-2">
-              {stat.description}
+          <div 
+            className="animate-fade-in-up"
+            style={{
+              opacity: isLoaded ? 1 : 0,
+              transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'all 0.8s ease-out 0.3s'
+            }}
+          >
+            <p className="text-white text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed opacity-90 font-medium">
+              Orbytx delivers integrated execution across marketing, development,
+              influencer strategy, public relations, design and content production.
             </p>
           </div>
-        ))}
+
+          <div 
+            className="animate-fade-in-up"
+            style={{
+              opacity: isLoaded ? 1 : 0,
+              transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'all 0.8s ease-out 0.6s'
+            }}
+          >
+            <Button variant="primary" size="lg" className="text-xl px-12 py-4">
+              Book Consultation
+            </Button>
+          </div>
+        </div>
+
+        {/* Logo Section */}
+        <div 
+          className="mt-16 md:mt-24 w-full max-w-4xl mx-auto"
+          style={{
+            opacity: isLoaded ? 1 : 0,
+            transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
+            transition: 'all 0.8s ease-out 0.9s'
+          }}
+        >
+          <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px]">
+            <Image 
+              src="/logo-transparent.png" 
+              alt="Orbytx Logo" 
+              fill
+              className="object-contain opacity-80 hover:opacity-100 transition-opacity duration-500"
+              priority
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Stats Section */}
+      <div
+        ref={statsRef}
+        className="w-full px-4 py-8 md:py-12 relative z-10"
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+            {stats.map((stat, index) => (
+              <div 
+                key={index} 
+                className="text-center text-white"
+                style={{
+                  opacity: isVisible ? 1 : 0,
+                  transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+                  transition: `all 0.7s ease-out ${index * 200}ms`
+                }}
+              >
+                <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-2">
+                  {stat.number !== null
+                    ? `${counters[index]}${stat.suffix.replace(/^\d+/, "")}`
+                    : stat.value}
+                </h3>
+                <p className="text-lg md:text-xl font-medium text-gray-300 opacity-90">
+                  {stat.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30">
+        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center animate-pulse">
+          <div className="w-1 h-3 bg-white/60 rounded-full mt-2 animate-bounce" />
+        </div>
       </div>
     </section>
   );

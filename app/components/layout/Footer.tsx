@@ -14,8 +14,8 @@ const Footer = () => {
       <Link href="/">
         <Image
           className="md:w-[700px] w-full"
-          alt="Artboard copy"
-          src="/Images/logo_F.svg"
+          alt="Orbytx Logo"
+          src="/logo/logo.svg"
           width={800}
           height={200}
         />
