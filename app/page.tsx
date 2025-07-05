@@ -4,6 +4,7 @@ import FounderSection from "./components/sections/FounderSection";
 import HeroSection from "./components/sections/HeroSection";
 import ServiceSection from "./components/sections/ServiceSection";
 import TechSection from "./components/sections/TechSection";
+import ArticlesSection from "./components/sections/ArticlesSection";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <ServiceSection />
       <ExecutionSection />
       <FeatureSection />
+      <ArticlesSection />
     </div>
   );
 }

@@ -69,10 +69,7 @@ const ServiceSection = () => {
           className=" text-[#303030] md:text-xl text-lg mt-8 leading-[35px] pl-4 lg:max-w-6/12"
           data-aos="fade-right"
         >
-          One partner across every capability.   <br /> No handoffs.
-        
-          No delays. Just focused,   <br /> cross-functional execution from strategy
-          <br />  through delivery.
+          One partner across every capability. No handoffs. No delays. Just focused, cross-functional execution from strategy through delivery.
         </p>
         <div className="lg:flex justify-end hidden">
           <button onClick={scrollPrev} className="mr-4 cursor-pointer">
