@@ -39,13 +39,13 @@ const executionPoints = [
 
 const ExecutionSection = () => {
   return (
-    <section className="relative w-full pt-20 bg-[url('/Images/ex-bg.png')] bg-cover bg-center overflow-hidden">
-      <h2 className="text-white 2xl:text-6xl sm:text-5xl text-4xl text-center md:leading-[74px] leading-[50px] 2xl:w-7/12 sm:w-11/12 mx-auto px-4 md:px-0" data-aos="fade-up">
+    <section className="relative w-full pt-20 bg-gradient-to-tr from-[#7A00FF] via-[#7A00FF] to-[#00F6FF] overflow-hidden">
+      <h2 className="text-white uppercase 2xl:text-6xl sm:text-5xl text-4xl text-center md:leading-[74px] leading-[50px] 2xl:w-7/12 sm:w-11/12 mx-auto px-4 md:px-0" data-aos="fade-up">
         Your execution journey starts here. Let&apos;s craft something extraordinary.
       </h2>
 
       {/* Mobile points list - visible only on mobile */}
-      <div className="2xl:hidden mt-16 px-6 space-y-6">
+      <div className="md:hidden mt-16 px-6 space-y-6">
         {executionPoints.map((point, index) => (
           <div key={index} className="flex items-start gap-4">
             <Image
@@ -61,9 +61,9 @@ const ExecutionSection = () => {
         ))}
       </div>
 
-      <div className="relative md:mt-24 mt-12 px-10">
+      <div className="relative flex items-center justify-center md:mt-24 mt-12 px-10">
         <Image
-          className="mx-auto md:w-[44%] w-full smooth-float drop-shadow-2xl"
+          className="mx-auto md:w-[40%] w-full smooth-float drop-shadow-2xl"
           alt="Element"
           src="/Images/Exe_F.webp"
           width={800}

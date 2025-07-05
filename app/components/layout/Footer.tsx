@@ -10,7 +10,7 @@ const navItems = [
 
 const Footer = () => {
   return (
-    <div className="bg-[#0B001B] flex flex-col items-center pt-16">
+    <div className="bg-gradient-to-br from-[#7A00FF] via-[#7A00FF] to-[#00F6FF] flex flex-col items-center pt-16">
       <Link href="/">
         <Image
           className="md:w-[700px] w-[400px]"
@@ -67,7 +67,7 @@ const Footer = () => {
         ))}
       </nav>
 
-      <div className="w-10/12 h-[1px] bg-gray-700 mt-16" />
+      <div className="w-10/12 h-[1px] bg-white/20 mt-16" />
 
       <p className=" text-white my-10">© 2025 Orbytx. All Rights Reserved</p>
     </div>

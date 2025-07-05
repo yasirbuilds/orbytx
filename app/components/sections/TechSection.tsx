@@ -39,13 +39,11 @@ const TechSection = () => {
   }, [displayed, typing, currentWordIdx]);
 
   return (
-    <section className="relative w-full h-[1900px]" id="about-tech">
-      <div className="h-[597px] bg-[linear-gradient(180deg,rgba(113,18,255,1)_0%,rgba(24,0,61,1)_100%)]" />
-      <div className="2xl:h-[1100px] sm:h-[750px]  h-[650px] bg-[#18003d]" />
-
-      <div className="absolute top-0 w-full h-full flex flex-col items-center overflow-hidden">
+    <section className="relative py-20 w-full bg-gradient-to-t from-[#7A00FF] via-[#7A00FF] to-[#00F6FF]" id="about-tech">
+ 
+      <div className=" flex flex-col items-center overflow-hidden">
         {/* Partner Logos */}
-        <div className="md:mt-[140px] mt-20">
+        <div className="">
           <Marquee speed={50} gradient={false} pauseOnHover={true}>
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
@@ -123,9 +121,9 @@ const TechSection = () => {
         <Image
           className="md:w-6/12 w-11/12 md:mt-28 mt-2 object-cover"
           alt="Element shapes glowing"
-          src="/Images/3D.png"
-          width={800}
-          height={600}
+          src="/tech_section.png"
+          width={1000}
+          height={1000}
         />
 
         <div className="absolute 2xl:top-[585px] sm:top-[400px] top-52 w-full hidden sm:flex justify-between md:px-8 px-4">
@@ -218,19 +216,6 @@ const TechSection = () => {
               height={150}
             />
           </Marquee>
-        </div>
-
-        <div className="text-white text-lg text-center mt-16 italic mont">
-          <p>
-            At Orbytx we{" "}
-            <span
-              className="inline-block transition-all duration-300 ease-in-out text-[#14cfff] lowercase"
-              style={{ minWidth: 60, fontWeight: 600, letterSpacing: 1 }}
-            >
-              {displayed}
-              <span className="animate-pulse">|</span>
-            </span>
-          </p>
         </div>
       </div>
     </section>

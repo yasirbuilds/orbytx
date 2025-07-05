@@ -20,7 +20,7 @@ const features = [
 ];
 const FeatureSection = () => {
   return (
-    <div className="py-16 2xl:px-[122px] px-4 bg-[#18003D]">
+    <div className="py-16 md:mt-[-150px] z-[9999] 2xl:px-[122px] px-4 bg-[#7A00FF]">
       <div className="flex flex-col md:flex-row justify-between 2xl:gap-14 gap-8">
         {features.map((feature, index) => (
           <div key={index} className="text-white">

@@ -92,11 +92,11 @@ const HeroSection = () => {
   }, [isVisible]);
 
   return (
-    <section className="relative backdrop-blur-md w-full min-h-screen flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#7A00FF] via-[#00F6FF] to-[#00F6FF]"
+    <section className="relative backdrop-blur-md w-full min-h-screen flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#7A00FF] via-[#7A00FF] to-[#00F6FF]"
       id="home"
     >
       <AnimatedBackground />
-      <div className="absolute w-full h-full bg-[url('/bg-hero.png')] opacity-20 bg-cover bg-center" />
+      {/* <div className="absolute w-full h-full bg-[url('/bg-hero.png')] opacity-20 bg-cover bg-center" /> */}
       <div className="flex flex-col p-4 md:pt-[200px] pt-[150px] w-full h-full text-center px-4 relative gap-8 z-10">
         <div className="animate-fade-in-up">
           <h1 className="text-white uppercase font-bolg leading-tight tracking-wide">
