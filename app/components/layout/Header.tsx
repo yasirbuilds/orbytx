@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Logo } from "../global/logo";
+import { Button } from "../global/Button";
 import { useState, useEffect } from "react";
 
 const navItems = [
@@ -54,10 +55,11 @@ const Header = () => {
         </div>
 
         {/* Desktop CTA Button */}
-        <button className="hidden 2xl:block relative bg-gradient-to-r from-purple-600 to-blue-500 hover:from-purple-700 hover:to-blue-600 rounded-full border border-white/30 text-white text-base font-semibold px-8 py-4 shadow-2xl backdrop-blur-md transition-all duration-300 transform hover:scale-105 hover:shadow-purple-500/25 overflow-hidden group">
-          <span className="relative z-10">Let&apos;s Build</span>
-          <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        </button>
+        <div className="hidden 2xl:block">
+          <Button variant="primary" size="md">
+            Let&apos;s Build
+          </Button>
+        </div>
 
         {/* Mobile Hamburger Menu */}
         <button
@@ -132,13 +134,11 @@ const Header = () => {
           </nav>
 
           {/* Mobile CTA Button */}
-          <button
-            onClick={toggleMobileMenu}
-            className="relative bg-gradient-to-r from-purple-600 to-blue-500 hover:from-purple-700 hover:to-blue-600 rounded-full border border-white/30 text-white text-lg font-semibold px-8 py-4 mt-auto mb-6 shadow-2xl transition-all duration-300 transform hover:scale-105 overflow-hidden group"
-          >
-            <span className="relative z-10">Let&apos;s Build</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          </button>
+          <div className="mt-auto mb-6">
+            <Button variant="primary" size="lg" onClick={toggleMobileMenu}>
+              Let&apos;s Build
+            </Button>
+          </div>
         </div>
       </div>
     </>
