@@ -13,7 +13,7 @@ const Footer = () => {
     <div className="bg-[#0B001B] flex flex-col items-center pt-16">
       <Link href="/">
         <Image
-          className="md:w-[700px] w-full"
+          className="md:w-[700px] w-[400px]"
           alt="Orbytx Logo"
           src="/logo/logo.svg"
           width={800}

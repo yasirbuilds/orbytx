@@ -34,7 +34,7 @@ export const Button: React.FC<ButtonProps> = ({
     lg: "px-8 py-4 text-lg"
   };
 
-  const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const combinedClasses = `cursor-pointer roboto uppercase ${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   return (
     <button
