@@ -3,8 +3,8 @@ import Image from "next/image";
 const HeroSection = () => {
   return (
     <section className="overflow-hidden">
-      <div className="flex flex-col lg:flex-row lg:items-stretch">
-        <div className="w-full h-[400px] z-20 lg:order-2 lg:w-1/2 lg:h-auto">
+      <div className="">
+        {/* <div className="w-full h-[400px] z-20 lg:order-2 lg:w-1/2 lg:h-auto">
           <Image
             src="/Img/Hero_Img.png"
             alt="Hero_Image"
@@ -12,8 +12,8 @@ const HeroSection = () => {
             height={450}
             className="w-full h-full object-cover object-center"
           />
-        </div>
-        <div className="bg-[url('/Img/Line_BG.png')] bg-cover bg-center flex flex-col items-center justify-center py-10 px-4 text-white relative z-20 lg:order-1 lg:w-1/2 lg:h-auto lg:min-h-[500px]">
+        </div> */}
+        <div className="bg-[url('/Img/Line_BG.png')] bg-cover bg-center flex flex-col items-center justify-center py-10 px-4 text-white relative z-20 lg:order-1 lg:h-auto lg:min-h-[500px] pt-28 md:pt-48">
           <div className="absolute -top-8 -left-20 w-48 h-48 bg-[#01F6FF]/50 rounded-full blur-3xl -z-10"></div>
           <div className="absolute bottom-20 -right-16 w-48 h-48 bg-[#7A00FF]/60 rounded-full blur-3xl -z-10"></div>
           <Image
@@ -43,9 +43,10 @@ const HeroSection = () => {
           />
           <p className="text-center my-8 lg:text-lg">
             Orbytx delivers integrated execution across marketing, development,
-            influencer strategy, public relations, design and content production.
+            influencer strategy, public relations, design and content
+            production.
           </p>
-         <Image
+          <Image
             src="/Img/Logo_HS.svg"
             alt="Border_Line"
             width={120}
