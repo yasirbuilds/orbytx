@@ -24,17 +24,15 @@ const HeroSection = () => {
 
 
   useGSAP(() => {
-    // Wait for the element to be properly mounted
     if (drawRef.current) {
       gsap.from(drawRef.current, {
         drawSVG: "0%",
         ease: "none",
         scrollTrigger: {
-          trigger: containerRef.current, // Use container instead of .clamp
+          trigger: containerRef.current, 
           start: "10px",
           end: "200px",
           scrub: 1,
-          markers: true,
         }
       });
     }

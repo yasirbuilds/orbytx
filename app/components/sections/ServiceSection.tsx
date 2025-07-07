@@ -128,26 +128,6 @@ const ServiceSection = () => {
           </div>
         </div>
       </div>
-
-      {/* <div className="flex justify-center mt-10 lg:hidden">
-        <button onClick={scrollPrev} className="mr-4 cursor-pointer">
-          <Image
-            alt="Previous Arrow"
-            src="/Images/Arrow_R.svg"
-            width={100}
-            height={100}
-            className="rotate-180"
-          />
-        </button>
-        <button onClick={scrollNext} className="mr-4 cursor-pointer">
-          <Image
-            alt="Next Arrow"
-            src="/Images/Arrow_R.svg"
-            width={100}
-            height={100}
-          />
-        </button>
-      </div> */}
     </section>
   );
 };
