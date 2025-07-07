@@ -1,46 +1,9 @@
-"use client";
-
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
-import { useEffect, useState } from "react";
 
 const TechSection = () => {
-  const [currentWordIdx, setCurrentWordIdx] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [typing, setTyping] = useState(true);
-
-  useEffect(() => {
-    // Typing animation for "Build Grow Scale"
-    const words = ["Build", "Grow", "Scale"];
-    let timeout: NodeJS.Timeout;
-    const currentWord = words[currentWordIdx];
-
-    if (typing) {
-      if (displayed.length < currentWord.length) {
-        timeout = setTimeout(() => {
-          setDisplayed(currentWord.slice(0, displayed.length + 1));
-        }, 120);
-      } else {
-        timeout = setTimeout(() => setTyping(false), 800); // Pause after typing
-      }
-    } else {
-      if (displayed.length > 0) {
-        timeout = setTimeout(() => {
-          setDisplayed(currentWord.slice(0, displayed.length - 1));
-        }, 60);
-      } else {
-        timeout = setTimeout(() => {
-          setCurrentWordIdx((prev) => (prev + 1) % words.length);
-          setTyping(true);
-        }, 200);
-      }
-    }
-    return () => clearTimeout(timeout);
-  }, [displayed, typing, currentWordIdx]);
-
   return (
-    <section className="relative py-20 w-full bg-gradient-to-t from-[#7A00FF] via-[#7A00FF] to-[#00F6FF]" id="about-tech">
- 
+    <section className="relative py-10 w-full bg-[#18003D]" id="about-tech">
       <div className=" flex flex-col items-center overflow-hidden">
         {/* Partner Logos */}
         <div className="">
@@ -118,15 +81,36 @@ const TechSection = () => {
           </Marquee>
         </div>
 
+        <div className="mt-12 md:hidden">
+          <h2 className="uppercase text-4xl text-center leading-[1.3] mb-6 text-white">
+            <span className="mont-reg">Tech moves</span>
+            <br />
+            <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent">
+              fast.
+            </span>
+          </h2>
+        </div>
+
         <Image
           className="md:w-6/12 w-11/12 md:mt-28 mt-2 object-cover"
           alt="Element shapes glowing"
-          src="/tech_section.png"
+          src="/Img/3D_Glass.png"
           width={1000}
           height={1000}
         />
 
-        <div className="absolute 2xl:top-[585px] sm:top-[400px] top-52 w-full hidden sm:flex justify-between md:px-8 px-4">
+        <div className="mt-10 relative z-20 md:hidden">
+          <h2 className="uppercase text-4xl text-center leading-[1.3] mb-6 text-white">
+            <span className="mont-reg">WE Move</span>
+            <br />
+            <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent">
+              FASTER.
+            </span>
+          </h2>
+          <div className="absolute left-1/2 -translate-x-1/2 -top-20 w-64 h-64 bg-[#7A00FF]/60 rounded-full blur-3xl -z-10"></div>
+        </div>
+
+        <div className="absolute 2xl:top-[485px] sm:top-[400px] top-52 w-full hidden sm:flex justify-between md:px-8 px-4">
           <h2 className="text-white 2xl:text-8xl sm:text-5xl text-4xl 2xl:w-[400px] sm:w-[230px] w-[200px]">
             Tech moves fast.
           </h2>
@@ -136,13 +120,7 @@ const TechSection = () => {
           </h2>
         </div>
 
-        <h2 className="text-white text-4xl sm:w-[230px] md:hidden mt-16">
-          Tech moves fast.
-          <br />
-          We move faster.
-        </h2>
-
-        <p className="mt-6 text-white md:text-xl text-center md:w-10/12 w-10/12 md:leading-[34px] mx-auto px-4 md:px-0">
+        <p className="mt-6 text-white md:text-xl text-center md:w-10/12 md:leading-[34px] mx-auto px-4 md:px-0 z-20">
           At Orbytx we have a full suite of services; combining development,
           marketing, and strategic execution under one roof. Whether you&apos;re
           launching a new platform, scaling growth operations, or driving

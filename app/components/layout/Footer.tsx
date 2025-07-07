@@ -1,76 +1,74 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
-const navItems = [
-  { name: "Home", id: "home" },
-  { name: "The Founder", id: "founder" },
-  { name: "About Tech", id: "about-tech" },
-  { name: "Services", id: "services" },
-];
-
 const Footer = () => {
   return (
-    <div className="bg-gradient-to-br from-[#7A00FF] via-[#7A00FF] to-[#00F6FF] flex flex-col items-center pt-16">
-      <Link href="/">
-        <Image
-          className="md:w-[700px] w-[400px]"
-          alt="Orbytx Logo"
-          src="/logo/logo.svg"
-          width={800}
-          height={200}
-        />
-      </Link>
-
-      <div className="relative md:-top-12 md:-right-64 my-6 md:my-0">
-        <p className=" text-white text-sm w-[200px] mx-auto text-center md:text-start">
-          Orbytx Execution Across Web2, Web3 and AI
-        </p>
-      </div>
-      <div className="text-center">
-        <h4 className=" text-white md:text-4xl text-2xl mb-4">
-          Built to Execute.
-        </h4>
-
-        <h2 className=" text-white md:text-6xl text-4xl">Ready to Scale.</h2>
-
-        <p className=" text-white md:text-xl text-lg px-4 md:px-0 mt-6 leading-[37px] md:w-[700px]">
+    <footer className="pt-12">
+      <h2 className="uppercase md:text-6xl text-4xl leading-[1.3] mb-6 px-4 md:text-center">
+        <span className="mont-reg">Built to</span>
+        <br />
+        <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent">
+          EXECUTE.
+        </span>
+        <br />
+        <span className="mont-reg">Ready to</span>
+        <br />
+        <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent">
+          Scale.
+        </span>
+      </h2>
+      <div className="my-8 px-4 text-sm md:text-lg md:text-center">
+        <p>
           If your team is building with urgency, structure and long-term vision,
           Orbytx is ready to power your execution layer.
         </p>
       </div>
-
-      <Link href="">
-        <div className="relative w-[236px] mt-12">
-          <div className="absolute w-[200px] h-[50px] top-3 left-[5px] rounded-[100px] bg-[linear-gradient(135deg,rgba(122,0,255,1)_0%,rgba(0,246,255,1)_100%)]" />
-          <div className="absolute top-6 left-[80px]  text-white text-lg">
-            Telegram
-          </div>
+      <div className="pl-4 md:flex justify-center">
+        <Link href="">
           <Image
-            width={200}
-            height={200}
-            className="absolute w-[60px] h-[60px] top-1.5 left-0 object-cover"
-            alt="Telegram"
-            src="/Images/telegram.png"
+            src="/Img/telegram.svg"
+            alt="Telegram_Icon"
+            width={50}
+            height={50}
+          />
+        </Link>
+      </div>
+      <div className="mt-5">
+        <Link href="/">
+          <Image
+            src="/Img/Logo_F.svg"
+            alt="Logo"
+            width={50}
+            height={50}
+            className="w-full md:w-6/12 mx-auto"
+          />
+        </Link>
+      </div>
+      <div className="flex justify-between md:justify-center md:gap-72 items-center mt-10 px-4">
+        <div>
+          <p className="text-sm md:text-base text-[#AAAAAA]">
+            © 2025 Orbytx.
+            <br />
+            Terms and Conditions
+            <br />
+            All Rights Reserved
+          </p>
+        </div>
+        <div
+          className="bg-[#AAAAAA] py-6 px-10 cursor-pointer"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          <Image
+            src="/Img/Top_Icon.svg"
+            alt="Top_Icon"
+            width={22}
+            height={22}
           />
         </div>
-      </Link>
-
-      <nav className="flex flex-wrap px-4 md:px-0 md:gap-10 gap-6 justify-center mt-28">
-        {navItems.map((item, index) => (
-          <Link
-            key={index}
-            href={`#${item.id}`}
-            className="font-normal text-white text-lg"
-          >
-            {item.name}
-          </Link>
-        ))}
-      </nav>
-
-      <div className="w-10/12 h-[1px] bg-white/20 mt-16" />
-
-      <p className=" text-white my-10">© 2025 Orbytx. All Rights Reserved</p>
-    </div>
+      </div>
+    </footer>
   );
 };
 

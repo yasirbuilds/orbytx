@@ -1,10 +1,9 @@
-import ExecutionSection from "./components/sections/ExecutionSection";
 import FeatureSection from "./components/sections/FeatureSection";
 import FounderSection from "./components/sections/FounderSection";
 import HeroSection from "./components/sections/HeroSection";
 import ServiceSection from "./components/sections/ServiceSection";
 import TechSection from "./components/sections/TechSection";
-import ArticlesSection from "./components/sections/ArticlesSection";
+import JourneySection from "./components/sections/JourneySection";
 
 export default function Home() {
   return (
@@ -13,9 +12,8 @@ export default function Home() {
       <FounderSection />
       <TechSection />
       <ServiceSection />
-      <ExecutionSection />
+      <JourneySection />
       <FeatureSection />
-      <ArticlesSection />
     </div>
   );
 }

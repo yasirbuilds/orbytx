@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import { Logo } from "../global/logo";
+import Image from "next/image";
 import { Button } from "../global/Button";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 const navItems = [
   { name: "Home", id: "home" },
@@ -13,15 +13,6 @@ const navItems = [
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -29,13 +20,19 @@ const Header = () => {
 
   return (
     <>
-      <div className={`fixed w-full md:px-10 px-4 top-0 flex justify-between items-center z-50 roboto transition-all duration-500 ease-in-out ${
-        isScrolled 
-          ? "bg-black/20 backdrop-blur-xl py-4 shadow-2xl border-b border-white/10" 
-          : "bg-transparent py-8"
-      }`}>
-        <div className="transform transition-transform duration-300 hover:scale-105">
-          <Logo />
+      <div
+        className={` w-full md:px-10 px-4 flex justify-between items-center z-50 bg-white`}
+      >
+        <div className="w-[80px] h-[80px]">
+          <Link href="/">
+            <Image
+              src="/Img/Logo_H.svg"
+              alt="Logo"
+              width={120}
+              height={120}
+              className="w-full h-full"
+            />
+          </Link>
         </div>
 
         {/* Desktop Navigation */}
@@ -45,7 +42,7 @@ const Header = () => {
               <Link
                 key={index}
                 href={`#${item.id}`}
-                className="relative font-medium text-white text-base tracking-wide transition-all duration-300 hover:text-blue-300 group"
+                className="relative font-medium text-base tracking-wide transition-all duration-300 hover:text-blue-300 group"
               >
                 {item.name}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-500 transition-all duration-300 group-hover:w-full"></span>
@@ -64,22 +61,22 @@ const Header = () => {
         {/* Mobile Hamburger Menu */}
         <button
           onClick={toggleMobileMenu}
-          className="2xl:hidden bg-gradient-to-r from-white/10 to-white/5 rounded-full border border-white/20 backdrop-blur-md p-4 text-white shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-white/20"
+          className="2xl:hidden flex flex-col gap-2"
         >
-          <svg
-            className={`w-6 h-6 transition-transform duration-300 ${isMobileMenuOpen ? 'rotate-90' : ''}`}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 6h16M4 12h16M4 18h16"
-            />
-          </svg>
+          <Image
+            src="/Img/Menu.svg"
+            alt="Logo"
+            width={120}
+            height={120}
+            className="w-full h-full"
+          />
+          <Image
+            src="/Img/Menu.svg"
+            alt="Logo"
+            width={120}
+            height={120}
+            className="w-full h-full"
+          />
         </button>
       </div>
 
@@ -127,7 +124,9 @@ const Header = () => {
                 className="relative font-medium text-white text-2xl tracking-wide transition-all duration-300 hover:text-blue-300 hover:translate-x-2 group"
                 onClick={toggleMobileMenu}
               >
-                <span className="relative z-10 font-extrabold uppercase">{item.name}</span>
+                <span className="relative z-10 font-extrabold uppercase">
+                  {item.name}
+                </span>
                 <div className="absolute -left-4 top-1/2 w-2 h-2 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 transform -translate-y-1/2"></div>
               </Link>
             ))}
@@ -135,7 +134,12 @@ const Header = () => {
 
           {/* Mobile CTA Button */}
           <div className="w-full flex justify-center mt-auto">
-            <Button variant="primary" className="w-full" size="lg" onClick={toggleMobileMenu}>
+            <Button
+              variant="primary"
+              className="w-full"
+              size="lg"
+              onClick={toggleMobileMenu}
+            >
               Let&apos;s Build
             </Button>
           </div>
