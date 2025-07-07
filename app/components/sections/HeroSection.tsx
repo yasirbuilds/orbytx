@@ -1,21 +1,16 @@
 import Image from "next/image";
+import AnimatedBackground from "../animations/AnimatedBackground";
 
 const HeroSection = () => {
   return (
     <section className="overflow-hidden">
+     
       <div className="">
-        {/* <div className="w-full h-[400px] z-20 lg:order-2 lg:w-1/2 lg:h-auto">
-          <Image
-            src="/Img/Hero_Img.png"
-            alt="Hero_Image"
-            width={400}
-            height={450}
-            className="w-full h-full object-cover object-center"
-          />
-        </div> */}
         <div className="bg-[url('/Img/Line_BG.png')] bg-cover bg-center flex flex-col items-center justify-center py-10 px-4 text-white relative z-20 lg:order-1 lg:h-auto lg:min-h-[500px] pt-28 md:pt-48">
+        <AnimatedBackground/>
           <div className="absolute -top-8 -left-20 w-48 h-48 bg-[#01F6FF]/50 rounded-full blur-3xl -z-10"></div>
           <div className="absolute bottom-20 -right-16 w-48 h-48 bg-[#7A00FF]/60 rounded-full blur-3xl -z-10"></div>
+          
           <Image
             src="/Img/Border_Line.svg"
             alt="Border_Line"
