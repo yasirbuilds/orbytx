@@ -278,7 +278,7 @@ const FounderSection = () => {
       <div className="text-[#171717] container mx-auto relative px-4 md:px-20 mt-10 bio-section transform-gpu">
         <p className="bio-paragraph transform-gpu">
           Andres Meneses is a Colombian serial entrepreneur and keynote speaker,
-          honored as one of Arabian Business's Top 10 People in Crypto and
+          honored as one of Arabian Business&apos;s Top 10 People in Crypto and
           recognized by Entrepreneur Magazine among the Top 100 Entrepreneurs in
           the Middle East.
         </p>
@@ -289,10 +289,10 @@ const FounderSection = () => {
         </p>
         <p className="bio-paragraph transform-gpu">
           Born in Colombia under challenging circumstances, Andres overcame
-          significant adversity—from sleeping in a mechanic's garage and relying
+          significant adversity—from sleeping in a mechanic&apos;s garage and relying
           on food banks, to taking on various jobs across Europe to support
           himself. His journey is a testament to resilience, grit, and the power
-          of vision, making him a powerful example of what's possible through
+          of vision, making him a powerful example of what&apos;s possible through
           determination and innovation.
         </p>
         <div className="flex justify-center mt-10">
