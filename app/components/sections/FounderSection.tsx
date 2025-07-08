@@ -212,13 +212,13 @@ const FounderSection = () => {
       <AnimatedBackground/>
       
     
-      <div className="flex md:h-screen container mx-auto items-start flex-row px-4 gap-4 justify-between parallax-slow transform-gpu">
+      <div className="flex container mx-auto items-start flex-row px-4 md:px-20 gap-4 justify-between parallax-slow transform-gpu">
         <svg 
           ref={svgRef}
           viewBox="0 0 91 437" 
           fill="none" 
           xmlns="http://www.w3.org/2000/svg"
-          className="transform-gpu w-[100px] md:w-1/4"
+          className="transform-gpu w-[100px] md:h-screen md:w-auto"
         >
           <path 
             ref={(el) => { pathRefs.current[0] = el; }}
@@ -257,12 +257,19 @@ const FounderSection = () => {
             alt="Founder" 
             width={2000} 
             height={2000} 
-            className="w-full object-contain max-w-2/3 founder-image transform-gpu"
+            className="w-full md:hidden object-contain max-w-2/3 founder-image transform-gpu md:h-screen md:flex-1"
+          />
+          <Image 
+            src="/founder/andres-desktop.png" 
+            alt="Founder" 
+            width={2000} 
+            height={2000} 
+            className="w-full hidden md:block object-contain max-w-2/3 founder-image transform-gpu md:h-screen md:flex-1"
           />
       </div>
       
       <div className="flex container mx-auto flex-col gap-4 mt-4 relative px-4 md:px-20 parallax-fast transform-gpu">
-        <h2 className="uppercase font-extrabold founder-title transform-gpu">Meneses</h2>
+        <h2 className="uppercase font-extrabold founder-title md:text-4xl transform-gpu">Meneses</h2>
         <p className="mont-bold w-1/2 text-sm md:text-lg founder-subtitle transform-gpu">
           Colombian serial, Entrepreneur & Speaker
         </p>
@@ -298,17 +305,17 @@ const FounderSection = () => {
         </div>
       </div>
       
-      <div className="mt-12 container mx-auto flex flex-col md:flex-row md:px-20 md:items-center md:justify-between transform-gpu">
-        <div className=" md:w-1/2 overflow-hidden rounded-lg transform-gpu">
+      <div className="mt-12 flex flex-col transform-gpu">
+        <div className=" overflow-hidden transform-gpu">
           <Image
-            src="/Img/Summit.png"
+            src="/founder/crypto-conference.gif"
             alt="Summit_Image"
-            width={400}
-            height={270}
-            className="w-full h-full object-cover summit-image transform-gpu"
+            width={2000}
+            height={2000}
+            className="w-full md:h-screen h-auto object-contain summit-image transform-gpu"
           />
         </div>
-        <h2 className="uppercase md:text-6xl text-4xl text-center leading-[1.3] mt-6 md:w-1/2 transform-gpu">
+        <h2 className="uppercase md:text-8xl text-4xl text-center leading-[1.3] mt-6 transform-gpu">
           <span className="mont-reg">
             Leading the
             <br />

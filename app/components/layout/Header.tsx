@@ -30,7 +30,7 @@ const Header = () => {
   return (
     <>
       <div
-        className={`fixed container mx-auto left-4 right-4 top-5 flex justify-between items-center z-50 transition-all duration-500 ease-in-out border border-gray-200 rounded-full md:border-none px-4 ${
+        className={`fixed w-[90%] md:container right-4 left-4 mx-auto px-8 top-5 flex justify-between items-center z-50 transition-all duration-500 ease-in-out border border-gray-200 rounded-full md:border-none px-4 ${
           isScrolled
             ? "bg-black/20 backdrop-blur-xl py-2 shadow-2xl border-b border-white/10"
             : "bg-transparent py-2"

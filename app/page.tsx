@@ -10,7 +10,7 @@ export default function Home() {
     <div>
       <HeroSection />
       <FounderSection />
-      <TechSection />
+       <TechSection />
       <ServiceSection />
       <JourneySection />
       <FeatureSection />
