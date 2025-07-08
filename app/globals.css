@@ -402,3 +402,9 @@ html {
   /* transform: translateY(-50%) rotate(0deg); */
   left: 0%;
 }
+
+.canvas-container canvas {
+  width: 100%;
+  height: 100%;
+  height: 600px;
+}
