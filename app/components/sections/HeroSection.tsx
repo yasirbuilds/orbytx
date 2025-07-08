@@ -41,9 +41,10 @@ const HeroSection = () => {
   return (
     <section ref={containerRef} className="overflow-hidden">
 
-      <div className="heading ">
+      <div className="heading  ">
         <div className="bg-[url('/Img/Line_BG.png')] bg-cover bg-center flex flex-col items-center justify-center py-10 px-4 text-white relative z-20 lg:order-1 lg:h-auto lg:min-h-[500px] pt-28 md:pt-48">
           <AnimatedBackground />
+          <div className="container mx-auto flex flex-col items-center justify-center">
           <div className="absolute -top-8 -left-20 w-48 h-48 bg-[#01F6FF]/50 rounded-full blur-3xl -z-10"></div>
           <div className="absolute bottom-20 -right-16 w-48 h-48 bg-[#7A00FF]/60 rounded-full blur-3xl -z-10"></div>
 
@@ -52,9 +53,9 @@ const HeroSection = () => {
             alt="Border_Line"
             width={300}
             height={50}
-            className="w-full"
+           className="w-full h-4"
           />
-          <h1 className=" relative clamp uppercase text-4xl lg:text-6xl text-center leading-[1.3] my-8">
+          <h1 className=" relative clamp uppercase text-4xl md:text-7xl text-center leading-[1.3] my-4">
             <span className="mont-reg">Built to</span>
             <br />
             <span className=" bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent">
@@ -74,7 +75,7 @@ const HeroSection = () => {
             alt="Border_Line"
             width={300}
             height={50}
-            className="w-full"
+            className="w-full h-4"
           />
           <p className="text-center my-8 lg:text-lg">
             Orbytx delivers integrated execution across marketing, development,
@@ -84,10 +85,11 @@ const HeroSection = () => {
           <Image
             src="/Img/Logo_HS.svg"
             alt="Border_Line"
-            width={120}
-            height={50}
-            className="w-[120px] md:w-[300px]"
+            width={1000}
+            height={1000}
+            className="w-[100px]"
           />
+        </div>
         </div>
       </div>
     </section>
