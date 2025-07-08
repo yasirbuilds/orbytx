@@ -1,39 +1,129 @@
+"use client"
 import Image from "next/image";
+import AnimatedBackground from "../animations/AnimatedBackground";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+
 
 const FounderSection = () => {
-  return (
-    <section className="bg-white mt-8 mb-16 overflow-hidden" id="founder">
-      <div className="flex justify-between md:justify-center md:gap-40 z-20 px-4 md:px-20">
-        <div className="h-[400px] md:h-[500px]">
-          <Image
-            src="/Img/Founder_Name.png"
-            alt="Hero_Image"
-            width={400}
-            height={450}
-            className="w-full h-full object-cover"
-          />
-        </div>
+  // Register ScrollTrigger plugin
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+  const svgRef = useRef<SVGSVGElement>(null);
+  const pathRefs = useRef<(SVGPathElement | null)[]>([]);
 
-        <div className="h-[400px] md:h-[500px] z-20 relative">
-          <Image
-            src="/Img/Founder.png"
-            alt="Hero_Image"
-            width={400}
-            height={450}
-            className="w-full h-full object-cover object-center"
+  useEffect(() => {
+    if (!svgRef.current) return;
+
+    const paths = pathRefs.current.filter(Boolean);
+    
+    // Set initial state for all paths
+    paths.forEach((path) => {
+      if (path) {
+        path.style.fill = "transparent";
+        path.style.opacity = "1";
+        path.style.stroke = "#303030";
+        path.style.strokeWidth = "1";
+      }
+    });
+
+    // Create timeline for the animation
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: svgRef.current,
+        start: "top 80%",
+        end: "bottom 20%",
+        scrub: 1.5,
+        toggleActions: "play none none reverse",
+      }
+    });
+
+    // Animate each path with stagger - outline to fill
+    paths.forEach((path, index) => {
+      if (path) {
+        tl.to(path, {
+          fill: "#303030",
+          duration: 0.6,
+          ease: "power2.inOut",
+        }, index * 0.2);
+      }
+    });
+
+    // Add a subtle scale animation to the entire SVG
+    gsap.to(svgRef.current, 
+      {
+        duration: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: svgRef.current,
+          start: "top 85%",
+          end: "top 50%",
+          scrub: false,
+          toggleActions: "play none none reverse",
+        }
+      }
+    );
+
+    return () => {
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+    };
+  }, []);
+
+  return (
+    <section className="relative py-16 overflow-hidden" id="founder">
+      <AnimatedBackground/>
+      <div className="flex flex-row px-4 md:px-20 gap-4 justify-between md:justify-center ">
+        <svg 
+          ref={svgRef}
+          viewBox="0 0 91 437" 
+          
+          fill="none" 
+          xmlns="http://www.w3.org/2000/svg"
+          className="transform-gpu w-1/3"
+        >
+          <path 
+            ref={(el) => { pathRefs.current[0] = el; }}
+            d="M90.1079 19.1265V57.5005L0.892172 76.748L0.892173 54.9584L18.8628 51.3268L18.8628 25.4213L0.892174 21.7897L0.892175 0L90.1079 19.1265ZM39.8922 46.9688L80.549 38.6161V38.0109L39.8922 29.7792V46.9688Z" 
+            fill="#303030"
           />
-          <div className="absolute top-28 -right-20 w-48 h-48 bg-[#01F6FF]/50 rounded-full blur-3xl -z-10 md:hidden"></div>
-          <div className="absolute top-72 -left-44 w-64 h-64 bg-[#969FF5] rounded-full blur-3xl -z-10 md:hidden"></div>
-        </div>
+          <path 
+            ref={(el) => { pathRefs.current[1] = el; }}
+            d="M90.1079 81.9524V122.263L10.451 129.648V130.253L90.1079 130.253V151.437H0.892168L0.89217 111.126L80.549 103.742V103.137H0.892171L0.892172 81.9524L90.1079 81.9524Z" 
+            fill="#303030"
+          />
+          <path 
+            ref={(el) => { pathRefs.current[2] = el; }}
+            d="M90.1079 157.847V187.142C90.1079 193.195 89.0883 198.642 87.049 203.485C85.0948 208.327 82.2059 212.443 78.3824 215.832C74.6438 219.222 70.0556 221.844 64.6177 223.701C59.2647 225.557 53.1471 226.485 46.2647 226.485C39.2124 226.485 32.8824 225.557 27.2745 223.701C21.6667 221.844 16.9085 219.181 13 215.711C9.09151 212.322 6.07517 208.206 3.95099 203.364C1.91177 198.521 0.892166 193.114 0.892167 187.142L0.892168 157.847H90.1079ZM21.9216 187.142C21.9216 192.711 24.0033 197.109 28.1667 200.337C32.3301 203.646 38.2353 205.3 45.8824 205.3C53.6144 205.3 59.3922 203.686 63.2157 200.458C67.1242 197.311 69.0784 192.872 69.0784 187.142V179.032L21.9216 179.032V187.142Z" 
+            fill="#303030"
+          />
+          <path 
+            ref={(el) => { pathRefs.current[3] = el; }}
+            d="M28.549 252.917H0.892164L0.892165 231.733H90.1079V270.833C90.1079 279.468 87.7713 286.247 83.0981 291.17C78.5098 296.174 72.1797 298.675 64.1079 298.675C56.3758 298.675 50.3856 296.375 46.1373 291.775C41.8889 287.256 39.7647 280.84 39.7647 272.528H39.1275C39.1275 286.086 34.2418 293.833 24.4706 295.77L0.892162 300.37L0.892163 278.823L23.5784 274.223C26.8922 273.577 28.549 271.64 28.549 268.412V252.917ZM49.5784 271.801C49.5784 274.061 50.4706 275.837 52.2549 277.128C54.0392 278.5 56.4183 279.186 59.3922 279.186C62.366 279.186 64.7026 278.5 66.402 277.128C68.1863 275.837 69.0784 274.061 69.0784 271.801L69.0784 252.917L49.5784 252.917L49.5784 271.801Z" 
+            fill="#303030"
+          />
+          <path 
+            ref={(el) => { pathRefs.current[4] = el; }}
+            d="M90.1079 305.382V364.335H69.0784V326.566H56.7157V361.914H35.6863L35.6863 326.566H21.9216L21.9216 364.335H0.892159L0.892161 305.382H90.1079Z" 
+            fill="#303030"
+          />
+          <path 
+            ref={(el) => { pathRefs.current[5] = el; }}
+            d="M55.5686 405.647C53.5294 416.461 50.2157 424.37 45.6275 429.374C41.1242 434.458 35.0065 437 27.2745 437C18.183 437 11.3431 434.095 6.7549 428.284C2.25163 422.554 -5.71962e-07 413.475 0 401.047C1.15135e-07 398.545 0.0849676 395.842 0.254902 392.936C0.424837 390.112 0.679739 387.247 1.01961 384.342C1.35948 381.436 1.74183 378.612 2.16667 375.868C2.67647 373.124 3.18628 370.582 3.69608 368.242H26.6373C24.8529 373.729 23.451 379.378 22.4314 385.189C21.4967 391 21.0294 396.407 21.0294 401.41C21.0294 411.014 22.9412 415.816 26.7647 415.816C28.719 415.816 30.3758 414.484 31.7353 411.821C33.1797 409.158 34.4967 404.84 35.6863 398.868C37.7255 388.296 40.9967 380.549 45.5 375.626C50.0033 370.703 56.0784 368.242 63.7255 368.242C72.817 368.242 79.6144 371.026 84.1177 376.594C88.7059 382.243 91 391.161 91 403.347C91 408.27 90.6177 413.637 89.8529 419.447C89.1732 425.258 88.1961 430.705 86.9216 435.789H63.9804C65.8497 430.947 67.2941 425.621 68.3137 419.81C69.4183 414.081 69.9706 408.552 69.9706 403.226C69.9706 398.465 69.5033 394.954 68.5686 392.694C67.719 390.515 66.317 389.426 64.3628 389.426C62.4085 389.426 60.7092 390.677 59.2647 393.179C57.9052 395.761 56.6732 399.917 55.5686 405.647Z" 
+            fill="#303030"
+          />
+        </svg>
+        <Image src="/Img/Founder.png" alt="Founder" width={400} height={400} className="w-full h-full object-cover" />
       </div>
-      <div className="mt-4 mb-20 md:mb-10 z-20 relative px-4 md:px-20">
-        <h2 className="uppercase mb-6 font-extrabold md:hidden">Meneses</h2>
+      <div className="flex flex-col gap-4 relative px-4 md:px-20">
+        <h2 className="uppercase  font-extrabold ">Meneses</h2>
         <p className="mont-bold w-1/2 text-sm md:text-lg">
           Colombian serial, Entrepreneur & Speaker
         </p>
       </div>
-      <div className="text-[#171717] relative z-20 px-4 md:px-20">
-        <div className="absolute top-24 -right-16 w-48 h-48 bg-[#7A00FF]/60 rounded-full blur-3xl -z-10 md:hidden"></div>
+      <div className="text-[#171717] relative px-4 md:px-20 mt-10">
         <p>
           Andres Meneses is a Colombian serial entrepreneur and keynote speaker,
           honored as one of Arabian Business’s Top 10 People in Crypto and
