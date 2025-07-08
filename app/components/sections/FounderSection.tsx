@@ -5,22 +5,24 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-
-
 const FounderSection = () => {
   // Register ScrollTrigger plugin
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
+  if (typeof window !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+  
   const svgRef = useRef<SVGSVGElement>(null);
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
+  const founderImageRef = useRef<HTMLImageElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!svgRef.current) return;
+    if (!svgRef.current || !sectionRef.current) return;
 
     const paths = pathRefs.current.filter(Boolean);
     
-    // Set initial state for all paths
+    // Set initial state for SVG paths
     paths.forEach((path) => {
       if (path) {
         path.style.fill = "transparent";
@@ -30,8 +32,8 @@ if (typeof window !== "undefined") {
       }
     });
 
-    // Create timeline for the animation
-    const tl = gsap.timeline({
+    // 1. SVG ORBYT Animation - outline to fill
+    const svgTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: svgRef.current,
         start: "top 80%",
@@ -41,10 +43,9 @@ if (typeof window !== "undefined") {
       }
     });
 
-    // Animate each path with stagger - outline to fill
     paths.forEach((path, index) => {
       if (path) {
-        tl.to(path, {
+        svgTimeline.to(path, {
           fill: "#303030",
           duration: 0.6,
           ease: "power2.inOut",
@@ -52,20 +53,162 @@ if (typeof window !== "undefined") {
       }
     });
 
-    // Add a subtle scale animation to the entire SVG
-    gsap.to(svgRef.current, 
+    // 2. FOUNDER IMAGE Parallax & Reveal
+    if (founderImageRef.current) {
+      gsap.fromTo(founderImageRef.current, 
+        { y: 100, opacity: 0, scale: 0.8, rotation: -5 },
+        {
+          y: 0, 
+          opacity: 1, 
+          scale: 1,
+          rotation: 0,
+          duration: 1.2,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: founderImageRef.current,
+            start: "top 80%",
+            end: "bottom 20%",
+            scrub: 1
+          }
+        }
+      );
+    }
+
+    // 3. STAGGERED TEXT REVEALS
+    gsap.from(".bio-paragraph", {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.3,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".bio-section",
+        start: "top 70%"
+      }
+    });
+
+    // 4. MENESES TITLE Animation
+    gsap.from(".founder-title", {
+      x: -100,
+      opacity: 0,
+      duration: 1,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".founder-title",
+        start: "top 80%"
+      }
+    });
+
+    // 5. SUBTITLE Animation
+    gsap.from(".founder-subtitle", {
+      x: 100,
+      opacity: 0,
+      duration: 1,
+      delay: 0.3,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".founder-subtitle",
+        start: "top 80%"
+      }
+    });
+
+    // 6. GRADIENT TEXT Animation
+    gsap.to(".gradient-text", {
+      backgroundPosition: "200% center",
+      duration: 3,
+      ease: "none",
+      repeat: -1,
+      scrollTrigger: {
+        trigger: ".gradient-text",
+        start: "top 80%",
+        toggleActions: "play none none reverse",
+      }
+    });
+
+    // 7. SUMMIT IMAGE Zoom & Rotate
+    gsap.fromTo(".summit-image", 
+      { scale: 1.2, rotation: -5 },
       {
-        duration: 1,
+        scale: 1,
+        rotation: 0,
+        duration: 1.5,
         ease: "power2.out",
         scrollTrigger: {
-          trigger: svgRef.current,
-          start: "top 85%",
-          end: "top 50%",
-          scrub: false,
-          toggleActions: "play none none reverse",
+          trigger: ".summit-image",
+          start: "top 80%",
+          scrub: 1
         }
       }
     );
+
+    // 8. FLOATING ANIMATION for decorative elements
+    gsap.to(".floating-element", {
+      y: -20,
+      duration: 2,
+      ease: "power1.inOut",
+      repeat: -1,
+      yoyo: true
+    });
+
+    // 9. MULTI-LAYER PARALLAX
+    gsap.to(".parallax-slow", {
+      yPercent: -50,
+      ease: "none",
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+
+    gsap.to(".parallax-fast", {
+      yPercent: -100,
+      ease: "none",
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top bottom", 
+        end: "bottom top",
+        scrub: true
+      }
+    });
+
+    // 10. BUTTON MAGNETIC EFFECT
+    if (buttonRef.current) {
+      const button = buttonRef.current;
+      
+      const handleMouseMove = (e: MouseEvent) => {
+        const rect = button.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        gsap.to(button, {
+          x: x * 0.3,
+          y: y * 0.3,
+          duration: 0.3,
+          ease: "power2.out"
+        });
+      };
+
+      const handleMouseLeave = () => {
+        gsap.to(button, {
+          x: 0,
+          y: 0,
+          duration: 0.5,
+          ease: "elastic.out(1, 0.3)"
+        });
+      };
+
+      button.addEventListener('mousemove', handleMouseMove);
+      button.addEventListener('mouseleave', handleMouseLeave);
+
+      // Cleanup function
+      return () => {
+        button.removeEventListener('mousemove', handleMouseMove);
+        button.removeEventListener('mouseleave', handleMouseLeave);
+        ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+      };
+    }
 
     return () => {
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());
@@ -73,13 +216,17 @@ if (typeof window !== "undefined") {
   }, []);
 
   return (
-    <section className="relative py-16 overflow-hidden" id="founder">
+    <section ref={sectionRef} className="relative py-16 overflow-hidden" id="founder">
       <AnimatedBackground/>
-      <div className="flex flex-row px-4 md:px-20 gap-4 justify-between md:justify-center ">
+      
+      {/* Floating decorative elements */}
+      <div className="floating-element absolute top-10 right-10 w-4 h-4 bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] rounded-full opacity-30"></div>
+      <div className="floating-element absolute bottom-20 left-10 w-6 h-6 bg-gradient-to-r from-[#7A00FF] to-[#00F6FF] rounded-full opacity-20" style={{animationDelay: '1s'}}></div>
+      
+      <div className="flex flex-row px-4 md:px-20 gap-4 justify-between md:justify-center parallax-slow">
         <svg 
           ref={svgRef}
           viewBox="0 0 91 437" 
-          
           fill="none" 
           xmlns="http://www.w3.org/2000/svg"
           className="transform-gpu w-1/3"
@@ -115,48 +262,61 @@ if (typeof window !== "undefined") {
             fill="#303030"
           />
         </svg>
-        <Image src="/Img/Founder.png" alt="Founder" width={400} height={400} className="w-full h-full object-cover" />
+        <Image 
+          ref={founderImageRef}
+          src="/Img/Founder.png" 
+          alt="Founder" 
+          width={400} 
+          height={400} 
+          className="w-full h-full object-cover founder-image"
+        />
       </div>
-      <div className="flex flex-col gap-4 relative px-4 md:px-20">
-        <h2 className="uppercase  font-extrabold ">Meneses</h2>
-        <p className="mont-bold w-1/2 text-sm md:text-lg">
+      
+      <div className="flex flex-col gap-4 relative px-4 md:px-20 parallax-fast">
+        <h2 className="uppercase font-extrabold founder-title">Meneses</h2>
+        <p className="mont-bold w-1/2 text-sm md:text-lg founder-subtitle">
           Colombian serial, Entrepreneur & Speaker
         </p>
       </div>
-      <div className="text-[#171717] relative px-4 md:px-20 mt-10">
-        <p>
+      
+      <div className="text-[#171717] relative px-4 md:px-20 mt-10 bio-section">
+        <p className="bio-paragraph">
           Andres Meneses is a Colombian serial entrepreneur and keynote speaker,
-          honored as one of Arabian Business’s Top 10 People in Crypto and
+          honored as one of Arabian Business's Top 10 People in Crypto and
           recognized by Entrepreneur Magazine among the Top 100 Entrepreneurs in
           the Middle East.
         </p>
-        <p className="my-6">
+        <p className="my-6 bio-paragraph">
           He is the founder of @crypto0gs, the leading podcast on Binance Live,
           where he shares insights from top voices in the blockchain and crypto
           space.
         </p>
-        <p>
+        <p className="bio-paragraph">
           Born in Colombia under challenging circumstances, Andres overcame
-          significant adversity—from sleeping in a mechanic’s garage and relying
+          significant adversity—from sleeping in a mechanic's garage and relying
           on food banks, to taking on various jobs across Europe to support
           himself. His journey is a testament to resilience, grit, and the power
-          of vision, making him a powerful example of what’s possible through
+          of vision, making him a powerful example of what's possible through
           determination and innovation.
         </p>
         <div className="flex justify-center mt-10">
-          <button className="text-white bg-[#171717] rounded-lg py-4 px-10 text-sm">
+          <button 
+            ref={buttonRef}
+            className="text-white bg-[#171717] rounded-lg py-4 px-10 text-sm consultation-btn transform transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+          >
             Book Consultation
           </button>
         </div>
       </div>
+      
       <div className="mt-12 flex flex-col md:flex-row md:px-20 md:items-center md:justify-between">
-        <div className="h-[270px] md:h-[500px] md:w-1/2">
+        <div className="h-[270px] md:h-[500px] md:w-1/2 overflow-hidden rounded-lg">
           <Image
             src="/Img/Summit.png"
             alt="Summit_Image"
             width={400}
             height={270}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover summit-image"
           />
         </div>
         <h2 className="uppercase md:text-6xl text-4xl text-center leading-[1.3] mt-6 md:w-1/2">
@@ -168,11 +328,11 @@ if (typeof window !== "undefined") {
             Largest{" "}
           </span>
           <br />
-          <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent gradient-text" style={{backgroundSize: '200%'}}>
             Spanish Crypto
           </span>
           <br />
-          <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent gradient-text" style={{backgroundSize: '200%'}}>
             SUMMIT.
           </span>
         </h2>
