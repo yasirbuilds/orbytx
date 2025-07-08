@@ -22,13 +22,15 @@ const FounderSection = () => {
 
     const paths = pathRefs.current.filter(Boolean);
     
-    // Set initial state for SVG paths
+    // Set initial state for SVG paths with GPU acceleration
     paths.forEach((path) => {
       if (path) {
         path.style.fill = "transparent";
         path.style.opacity = "1";
         path.style.stroke = "#303030";
         path.style.strokeWidth = "1";
+        path.style.willChange = "transform, opacity, fill";
+        path.style.transform = "translateZ(0)";
       }
     });
 
@@ -47,92 +49,108 @@ const FounderSection = () => {
       if (path) {
         svgTimeline.to(path, {
           fill: "#303030",
-          duration: 0.6,
+          duration: 0.8,
           ease: "power2.inOut",
         }, index * 0.2);
       }
     });
 
-    // 2. FOUNDER IMAGE Parallax & Reveal
-    if (founderImageRef.current) {
-      gsap.fromTo(founderImageRef.current, 
-        { y: 100, opacity: 0, scale: 0.8, rotation: -5 },
-        {
-          y: 0, 
-          opacity: 1, 
-          scale: 1,
-          rotation: 0,
-          duration: 1.2,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: founderImageRef.current,
-            start: "top 80%",
-            end: "bottom 20%",
-            scrub: 1
-          }
-        }
-      );
-    }
+    // // 2. FOUNDER IMAGE Parallax & Reveal with GPU acceleration
+    // if (founderImageRef.current) {
+    //   // Set GPU acceleration
+    //   founderImageRef.current.style.willChange = "transform, opacity";
+    //   founderImageRef.current.style.transform = "translateZ(0)";
+      
+    //   gsap.fromTo(founderImageRef.current, 
+    //     { y: 100, opacity: 0, scale: 0.8, rotation: -5, force3D: true },
+    //     {
+    //       y: 0, 
+    //       opacity: 1, 
+    //       scale: 1,
+    //       rotation: 0,
+    //       duration: 1.2,
+    //       ease: "power2.out",
+    //       force3D: true,
+    //       scrollTrigger: {
+    //         trigger: founderImageRef.current,
+    //         start: "top 80%",
+    //         end: "bottom 20%",
+    //         scrub: 1
+    //       }
+    //     }
+    //   );
+    // }
 
-    // 3. STAGGERED TEXT REVEALS
-    gsap.from(".bio-paragraph", {
-      y: 50,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.3,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".bio-section",
-        start: "top 70%"
-      }
-    });
+    // 3. STAGGERED TEXT REVEALS with GPU acceleration
+    // gsap.set(".bio-paragraph", { willChange: "transform, opacity", force3D: true });
+    // gsap.from(".bio-paragraph", {
+    //   y: 50,
+    //   opacity: 0,
+    //   duration: 0.8,
+    //   stagger: 0.3,
+    //   ease: "power2.out",
+    //   force3D: true,
+    //   scrollTrigger: {
+    //     trigger: ".bio-section",
+    //     start: "top 70%"
+    //   }
+    // });
 
-    // 4. MENESES TITLE Animation
-    gsap.from(".founder-title", {
-      x: -100,
-      opacity: 0,
-      duration: 1,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".founder-title",
-        start: "top 80%"
-      }
-    });
+    // 4. MENESES TITLE Animation with GPU acceleration
+    // gsap.set(".founder-title", { willChange: "transform, opacity", force3D: true });
+    // gsap.from(".founder-title", {
+    //   x: -100,
+    //   opacity: 0,
+    //   duration: 1,
+    //   ease: "power2.out",
+    //   force3D: true,
+    //   scrollTrigger: {
+    //     trigger: ".founder-title",
+    //     start: "top 80%"
+    //   }
+    // });
 
-    // 5. SUBTITLE Animation
-    gsap.from(".founder-subtitle", {
-      x: 100,
-      opacity: 0,
-      duration: 1,
-      delay: 0.3,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".founder-subtitle",
-        start: "top 80%"
-      }
-    });
+    // 5. SUBTITLE Animation with GPU acceleration
+    // gsap.set(".founder-subtitle", { willChange: "transform, opacity", force3D: true });
+    // gsap.from(".founder-subtitle", {
+    //   x: 100,
+    //   opacity: 0,
+    //   duration: 1,
+    //   delay: 0.3,
+    //   ease: "power2.out",
+    //   force3D: true,
+    //   scrollTrigger: {
+    //     trigger: ".founder-subtitle",
+    //     start: "top 80%"
+    //   }
+    // });
 
-    // 6. GRADIENT TEXT Animation
+    // 6. GRADIENT TEXT Animation with GPU acceleration
+    gsap.set(".gradient-text", { willChange: "background-position", force3D: true });
     gsap.to(".gradient-text", {
       backgroundPosition: "200% center",
       duration: 3,
       ease: "none",
       repeat: -1,
+      force3D: true,
       scrollTrigger: {
         trigger: ".gradient-text",
         start: "top 80%",
         toggleActions: "play none none reverse",
+        
       }
     });
 
-    // 7. SUMMIT IMAGE Zoom & Rotate
+    // 7. SUMMIT IMAGE Zoom & Rotate with GPU acceleration
+    gsap.set(".summit-image", { willChange: "transform", force3D: true });
     gsap.fromTo(".summit-image", 
-      { scale: 1.2, rotation: -5 },
+      { scale: 1.2, rotation: -5, force3D: true },
       {
         scale: 1,
         rotation: 0,
         duration: 1.5,
         ease: "power2.out",
+        force3D: true,
         scrollTrigger: {
           trigger: ".summit-image",
           start: "top 80%",
@@ -141,41 +159,13 @@ const FounderSection = () => {
       }
     );
 
-    // 8. FLOATING ANIMATION for decorative elements
-    gsap.to(".floating-element", {
-      y: -20,
-      duration: 2,
-      ease: "power1.inOut",
-      repeat: -1,
-      yoyo: true
-    });
-
-    // 9. MULTI-LAYER PARALLAX
-    gsap.to(".parallax-slow", {
-      yPercent: -50,
-      ease: "none",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true
-      }
-    });
-
-    gsap.to(".parallax-fast", {
-      yPercent: -100,
-      ease: "none",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top bottom", 
-        end: "bottom top",
-        scrub: true
-      }
-    });
-
-    // 10. BUTTON MAGNETIC EFFECT
+    // 10. BUTTON MAGNETIC EFFECT with GPU acceleration
     if (buttonRef.current) {
       const button = buttonRef.current;
+      
+      // Set GPU acceleration for button
+      button.style.willChange = "transform";
+      button.style.transform = "translateZ(0)";
       
       const handleMouseMove = (e: MouseEvent) => {
         const rect = button.getBoundingClientRect();
@@ -186,7 +176,8 @@ const FounderSection = () => {
           x: x * 0.3,
           y: y * 0.3,
           duration: 0.3,
-          ease: "power2.out"
+          ease: "power2.out",
+          force3D: true
         });
       };
 
@@ -195,7 +186,8 @@ const FounderSection = () => {
           x: 0,
           y: 0,
           duration: 0.5,
-          ease: "elastic.out(1, 0.3)"
+          ease: "elastic.out(1, 0.3)",
+          force3D: true
         });
       };
 
@@ -219,17 +211,14 @@ const FounderSection = () => {
     <section ref={sectionRef} className="relative py-16 overflow-hidden" id="founder">
       <AnimatedBackground/>
       
-      {/* Floating decorative elements */}
-      <div className="floating-element absolute top-10 right-10 w-4 h-4 bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] rounded-full opacity-30"></div>
-      <div className="floating-element absolute bottom-20 left-10 w-6 h-6 bg-gradient-to-r from-[#7A00FF] to-[#00F6FF] rounded-full opacity-20" style={{animationDelay: '1s'}}></div>
-      
-      <div className="flex flex-row px-4 md:px-20 gap-4 justify-between md:justify-center parallax-slow">
+    
+      <div className="flex md:h-screen container mx-auto items-start flex-row px-4 gap-4 justify-between parallax-slow transform-gpu">
         <svg 
           ref={svgRef}
           viewBox="0 0 91 437" 
           fill="none" 
           xmlns="http://www.w3.org/2000/svg"
-          className="transform-gpu w-1/3"
+          className="transform-gpu w-[100px] md:w-1/4"
         >
           <path 
             ref={(el) => { pathRefs.current[0] = el; }}
@@ -262,36 +251,36 @@ const FounderSection = () => {
             fill="#303030"
           />
         </svg>
-        <Image 
-          ref={founderImageRef}
-          src="/Img/Founder.png" 
-          alt="Founder" 
-          width={400} 
-          height={400} 
-          className="w-full h-full object-cover founder-image"
-        />
+          <Image 
+            ref={founderImageRef}
+            src="/Img/Founder.png" 
+            alt="Founder" 
+            width={2000} 
+            height={2000} 
+            className="w-full object-contain max-w-2/3 founder-image transform-gpu"
+          />
       </div>
       
-      <div className="flex flex-col gap-4 relative px-4 md:px-20 parallax-fast">
-        <h2 className="uppercase font-extrabold founder-title">Meneses</h2>
-        <p className="mont-bold w-1/2 text-sm md:text-lg founder-subtitle">
+      <div className="flex container mx-auto flex-col gap-4 mt-4 relative px-4 md:px-20 parallax-fast transform-gpu">
+        <h2 className="uppercase font-extrabold founder-title transform-gpu">Meneses</h2>
+        <p className="mont-bold w-1/2 text-sm md:text-lg founder-subtitle transform-gpu">
           Colombian serial, Entrepreneur & Speaker
         </p>
       </div>
       
-      <div className="text-[#171717] relative px-4 md:px-20 mt-10 bio-section">
-        <p className="bio-paragraph">
+      <div className="text-[#171717] container mx-auto relative px-4 md:px-20 mt-10 bio-section transform-gpu">
+        <p className="bio-paragraph transform-gpu">
           Andres Meneses is a Colombian serial entrepreneur and keynote speaker,
           honored as one of Arabian Business's Top 10 People in Crypto and
           recognized by Entrepreneur Magazine among the Top 100 Entrepreneurs in
           the Middle East.
         </p>
-        <p className="my-6 bio-paragraph">
+        <p className="my-6 bio-paragraph transform-gpu">
           He is the founder of @crypto0gs, the leading podcast on Binance Live,
           where he shares insights from top voices in the blockchain and crypto
           space.
         </p>
-        <p className="bio-paragraph">
+        <p className="bio-paragraph transform-gpu">
           Born in Colombia under challenging circumstances, Andres overcame
           significant adversity—from sleeping in a mechanic's garage and relying
           on food banks, to taking on various jobs across Europe to support
@@ -302,24 +291,24 @@ const FounderSection = () => {
         <div className="flex justify-center mt-10">
           <button 
             ref={buttonRef}
-            className="text-white bg-[#171717] rounded-lg py-4 px-10 text-sm consultation-btn transform transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+            className="text-white bg-[#171717] rounded-lg py-4 px-10 text-sm consultation-btn transform-gpu transition-all duration-300 hover:scale-105 hover:shadow-2xl"
           >
             Book Consultation
           </button>
         </div>
       </div>
       
-      <div className="mt-12 flex flex-col md:flex-row md:px-20 md:items-center md:justify-between">
-        <div className="h-[270px] md:h-[500px] md:w-1/2 overflow-hidden rounded-lg">
+      <div className="mt-12 container mx-auto flex flex-col md:flex-row md:px-20 md:items-center md:justify-between transform-gpu">
+        <div className=" md:w-1/2 overflow-hidden rounded-lg transform-gpu">
           <Image
             src="/Img/Summit.png"
             alt="Summit_Image"
             width={400}
             height={270}
-            className="w-full h-full object-cover summit-image"
+            className="w-full h-full object-cover summit-image transform-gpu"
           />
         </div>
-        <h2 className="uppercase md:text-6xl text-4xl text-center leading-[1.3] mt-6 md:w-1/2">
+        <h2 className="uppercase md:text-6xl text-4xl text-center leading-[1.3] mt-6 md:w-1/2 transform-gpu">
           <span className="mont-reg">
             Leading the
             <br />
@@ -328,11 +317,11 @@ const FounderSection = () => {
             Largest{" "}
           </span>
           <br />
-          <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent gradient-text" style={{backgroundSize: '200%'}}>
+          <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent gradient-text transform-gpu" style={{backgroundSize: '200%'}}>
             Spanish Crypto
           </span>
           <br />
-          <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent gradient-text" style={{backgroundSize: '200%'}}>
+          <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent gradient-text transform-gpu" style={{backgroundSize: '200%'}}>
             SUMMIT.
           </span>
         </h2>
