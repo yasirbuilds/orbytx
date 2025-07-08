@@ -30,7 +30,7 @@ const Header = () => {
   return (
     <>
       <div
-        className={`fixed left-4 right-4 top-5 flex justify-between items-center z-50 transition-all duration-500 ease-in-out border border-gray-200 rounded-full md:border-none px-4 ${
+        className={`fixed container mx-auto left-4 right-4 top-5 flex justify-between items-center z-50 transition-all duration-500 ease-in-out border border-gray-200 rounded-full md:border-none px-4 ${
           isScrolled
             ? "bg-black/20 backdrop-blur-xl py-2 shadow-2xl border-b border-white/10"
             : "bg-transparent py-2"
@@ -42,12 +42,12 @@ const Header = () => {
             alt="Logo"
             width={120}
             height={50}
-            className="w-[120px] md:w-[300px]"
+            className="w-[120px]"
           />
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden 2xl:block bg-gradient-to-r from-white/10 to-white/5 rounded-full border border-white/20 backdrop-blur-md px-8 py-4 shadow-2xl">
+        <div className="hidden md:block px-8 py-4 ">
           <nav className="flex space-x-8">
             {navItems.map((item, index) => (
               <Link
