@@ -90,18 +90,20 @@ const TechSection = () => {
             </span>
           </h2>
         </div>
-
+        <div className="flex md:col-span-2 justify-center">
         <Image
-          className=" w-full md:col-span-2 mt-2 object-contain"
+          className=" w-full md:col-span-2 mt-2 max-w-[400px] object-contain"
           alt="Element shapes glowing"
-          src="/Img/3D_Glass.png"
-          width={1000}
-          height={1000}
+          src="/tech-section.png"
+          width={2000}
+          height={2000}
         />
+        </div>
 
         <div className="mt-10 relative">
           <h2 className="uppercase text-4xl text-center md:text-left md:text-6xl leading-[1.3] mb-6 text-white">
-            <span className="mont-reg">WE Move</span>
+            <span className="mont-reg">WE 
+            <br />Move</span>
             <br />
             <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent">
               FASTER.
