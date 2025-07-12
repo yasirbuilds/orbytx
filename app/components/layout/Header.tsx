@@ -39,7 +39,7 @@ const Header = () => {
         <div className="transform transition-transform duration-300 hover:scale-105">
           <Image
             src="/Img/Logo_L.svg"
-            alt="Logo"
+            alt="Orbytx - Digital Solutions Company Logo"
             width={120}
             height={50}
             className="w-[120px]"
@@ -67,7 +67,7 @@ const Header = () => {
            <Link href="">
               <Image
                 src="/Img/telegram.svg"
-                alt="Telegram_Icon"
+                alt="Contact Orbytx on Telegram"
                 width={50}
                 height={50}
               />
@@ -78,7 +78,7 @@ const Header = () => {
         <button onClick={toggleMobileMenu} className="2xl:hidden">
           <Image
             src="/Img/Menu_.svg"
-            alt="Logo"
+            alt="Open Mobile Navigation Menu"
             width={120}
             height={120}
             className="w-full h-full"
@@ -142,7 +142,7 @@ const Header = () => {
             <Link href="">
               <Image
                 src="/Img/telegram.svg"
-                alt="Telegram_Icon"
+                alt="Contact Orbytx on Telegram"
                 width={50}
                 height={50}
               />

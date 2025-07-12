@@ -40,7 +40,7 @@ const HeroSection = () => {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} className="overflow-hidden">
+    <section ref={containerRef} className="overflow-hidden" id="home">
 
       <div className="heading  ">
         <div className="bg-[url('/hero/hero-bg.png')] md:h-screen h-auto bg-cover bg-center flex flex-col items-center justify-center py-10 px-4 text-white relative z-20 lg:order-1 lg:h-auto lg:min-h-[500px] pt-28 md:pt-24">
@@ -51,7 +51,7 @@ const HeroSection = () => {
 
           <Image
             src="/Img/Border_Line.svg"
-            alt="Border_Line"
+            alt="Decorative border line element"
             width={300}
             height={50}
            className="w-full h-4"
@@ -73,7 +73,7 @@ const HeroSection = () => {
 
           <Image
             src="/Img/Border_Line.svg"
-            alt="Border_Line"
+            alt="Decorative border line element"
             width={300}
             height={50}
             className="w-full h-4"
@@ -85,7 +85,7 @@ const HeroSection = () => {
           </p>
           <Image
             src="/Img/Logo_HS.svg"
-            alt="Border_Line"
+            alt="Orbytx company logo"
             width={1000}
             height={1000}
             className="w-[100px] md:w-[200px]"
@@ -94,28 +94,28 @@ const HeroSection = () => {
           <Marquee loop={0} speed={50} autoFill className="flex justify-between items-center" gradient={false} pauseOnHover={false}>
             <Image
               className=" h-24 object-contain mx-8"
-              alt="Page asset"
+              alt="200+ KOLs Network metric"
               src="/Images/TB_4.svg"
               width={252}
               height={150}
             />
             <Image
               className=" h-24 object-contain mx-8"
-              alt="Page asset"
+              alt="Elite Engineers capability"
               src="/Images/TB_3.svg"
               width={235}
               height={150}
             />
             <Image
               className=" h-24 object-contain mx-8"
-              alt="Page asset"
+              alt="Scalable Solutions feature"
               src="/Images/TB_2.svg"
               width={236}
               height={150}
             />
             <Image
               className=" h-[95px] object-contain mx-8"
-              alt="Page asset"
+              alt="50+ Projects Web2 Web3 AI"
               src="/Images/TB_1.svg"
               width={322}
               height={150}

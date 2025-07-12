@@ -5,6 +5,7 @@ import HeroSection from "./components/sections/HeroSection";
 import ServiceSection from "./components/sections/ServiceSection";
 import TechSection from "./components/sections/TechSection";
 import JourneySection from "./components/sections/JourneySection";
+import ExecutionSection from "./components/sections/ExecutionSection";
 import StructuredData, { generateOrganizationData, generateWebsiteData } from "./components/seo/StructuredData";
 import LLMMetadata from "./components/seo/LLMMetadata";
 
@@ -54,14 +55,14 @@ export default function Home() {
       <StructuredData data={generateWebsiteData()} />
       <LLMMetadata section="home" />
       
-      <div>
+      <main>
         <HeroSection />
         <FounderSection />
         <TechSection />
         <ServiceSection />
         <JourneySection />
         <FeatureSection />
-      </div>
+      </main>
     </>
   );
 }

@@ -5,7 +5,7 @@ import ChipsSequence from '../animations/ChipsSequence';
 
 const JourneySection = () => {
   return (
-    <section className="bg-[#18003D] text-white py-16 relative">
+    <section className="bg-[#18003D] text-white py-16 relative" id="journey">
       <h2 className="uppercase md:text-6xl text-4xl text-center leading-[1.3] mb-16">
         <span className="mont-reg">
           Start your journey.

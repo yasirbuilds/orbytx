@@ -39,7 +39,7 @@ const executionPoints = [
 
 const ExecutionSection = () => {
   return (
-    <section className="relative w-full pt-20 bg-gradient-to-tr from-[#7A00FF] via-[#7A00FF] to-[#00F6FF] overflow-hidden">
+    <section className="relative w-full pt-20 bg-gradient-to-tr from-[#7A00FF] via-[#7A00FF] to-[#00F6FF] overflow-hidden" id="execution">
       <h2 className="text-white uppercase 2xl:text-6xl sm:text-5xl text-4xl text-center md:leading-[74px] leading-[50px] 2xl:w-7/12 sm:w-11/12 mx-auto px-4 md:px-0" data-aos="fade-up">
         Your execution journey starts here. Let&apos;s craft something extraordinary.
       </h2>
@@ -51,7 +51,7 @@ const ExecutionSection = () => {
             <Image
               className="w-[24px] h-[24px] flex-shrink-0 mt-1"
               data-aos="fade-right"
-              alt="Icon"
+              alt="Execution point indicator arrow"
               src="/Images/E_Arrow_R.svg"
               width={24}
               height={24}
@@ -64,7 +64,7 @@ const ExecutionSection = () => {
       <div className="relative flex items-center justify-center md:mt-24 mt-12 px-10">
         <Image
           className="mx-auto md:w-[40%] w-full smooth-float drop-shadow-2xl"
-          alt="Element"
+          alt="Orbytx execution process visualization with strategic points"
           src="/Images/Exe_F.webp"
           width={800}
           height={600}
@@ -80,7 +80,7 @@ const ExecutionSection = () => {
             </div>
             <Image
               className="w-[24px] h-[24px]"
-              alt="Icon"
+              alt="Execution point indicator arrow"
               src={executionPoints[0].icon}
               width={24}
               height={24}
@@ -90,7 +90,7 @@ const ExecutionSection = () => {
           <div className="flex items-start">
             <Image
               className="w-[24px] h-[24px]"
-              alt="Icon"
+              alt="Execution point indicator arrow"
               src={executionPoints[1].icon}
               width={24}
               height={24}
@@ -112,7 +112,7 @@ const ExecutionSection = () => {
             </div>
             <Image
               className="w-[24px] h-[24px]"
-              alt="Icon"
+              alt="Execution point indicator arrow"
               src={executionPoints[2].icon}
               width={24}
               height={24}
@@ -122,7 +122,7 @@ const ExecutionSection = () => {
           <div className="flex items-start">
             <Image
               className="w-[24px] h-[24px]"
-              alt="Icon"
+              alt="Execution point indicator arrow"
               src={executionPoints[3].icon}
               width={24}
               height={24}
@@ -144,7 +144,7 @@ const ExecutionSection = () => {
             </div>
             <Image
               className="w-[24px] h-[24px]"
-              alt="Icon"
+              alt="Execution point indicator arrow"
               src={executionPoints[4].icon}
               width={24}
               height={24}
@@ -154,7 +154,7 @@ const ExecutionSection = () => {
           <div className="flex items-start">
             <Image
               className="w-[24px] h-[24px]"
-              alt="Icon"
+              alt="Execution point indicator arrow"
               src={executionPoints[5].icon}
               width={24}
               height={24}

@@ -254,14 +254,14 @@ const FounderSection = () => {
           <Image 
             ref={founderImageRef}
             src="/Img/Founder.png" 
-            alt="Founder" 
+            alt="Andres Meneses, Founder and CEO of Orbytx" 
             width={2000} 
             height={2000} 
             className="w-full md:hidden object-contain max-w-2/3 founder-image transform-gpu md:h-screen md:flex-1"
           />
           <Image 
             src="/founder/andres-desktop.png" 
-            alt="Founder" 
+            alt="Andres Meneses, Founder and CEO of Orbytx" 
             width={2000} 
             height={2000} 
             className="w-full hidden md:block object-contain max-w-2/3 founder-image transform-gpu md:h-screen md:flex-1"
@@ -309,7 +309,7 @@ const FounderSection = () => {
         <div className=" overflow-hidden transform-gpu">
           <Image
             src="/founder/crypto-conference.gif"
-            alt="Summit_Image"
+            alt="Andres Meneses speaking at the largest Spanish crypto summit conference"
             width={2000}
             height={2000}
             className="w-full md:h-screen h-auto object-contain summit-image transform-gpu"

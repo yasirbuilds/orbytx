@@ -21,7 +21,7 @@ const features = [
 ];
 const FeatureSection = () => {
   return (
-    <div className="py-16 2xl:px-[122px] px-4 bg-[#0B001B]">
+    <section className="py-16 2xl:px-[122px] px-4 bg-[#0B001B]" id="features">
       <div className="flex flex-col md: w-[300px]">
       <h2 className="text-white  pb-8 md:pb-5 md:text-6xl text-3xl uppercase w-fit">
         Scope
@@ -47,7 +47,7 @@ const FeatureSection = () => {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

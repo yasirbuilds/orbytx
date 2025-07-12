@@ -10,70 +10,70 @@ const TechSection = () => {
           <Marquee speed={50} gradient={false} pauseOnHover={true}>
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
-              alt="Okx"
+              alt="OKX cryptocurrency exchange partner logo"
               src="/Images/TC_1.svg"
               width={120}
               height={54}
             />
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
-              alt="Output"
+              alt="Technology partner logo"
               src="/Images/TC_4.svg"
               width={230}
               height={54}
             />
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
-              alt="Output"
+              alt="Technology partner logo"
               src="/Images/TC_5.svg"
               width={220}
               height={54}
             />
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
-              alt="Output"
+              alt="Technology partner logo"
               src="/Images/TC_3.svg"
               width={160}
               height={54}
             />
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
-              alt="Output"
+              alt="Technology partner logo"
               src="/Images/TC_2.svg"
               width={230}
               height={100}
             />
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
-              alt="Okx"
+              alt="OKX cryptocurrency exchange partner logo"
               src="/Images/TC_1.svg"
               width={120}
               height={54}
             />
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
-              alt="Output"
+              alt="Technology partner logo"
               src="/Images/TC_4.svg"
               width={230}
               height={54}
             />
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
-              alt="Output"
+              alt="Technology partner logo"
               src="/Images/TC_5.svg"
               width={220}
               height={54}
             />
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
-              alt="Output"
+              alt="Technology partner logo"
               src="/Images/TC_3.svg"
               width={160}
               height={54}
             />
             <Image
               className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8"
-              alt="Output"
+              alt="Technology partner logo"
               src="/Images/TC_2.svg"
               width={230}
               height={100}
@@ -93,7 +93,7 @@ const TechSection = () => {
         <div className="flex md:col-span-2 justify-center">
         <Image
           className=" w-full md:col-span-2 mt-2 max-w-[400px] object-contain"
-          alt="Element shapes glowing"
+          alt="3D technology visualization showing innovation and speed"
           src="/tech-section.png"
           width={2000}
           height={2000}
@@ -130,28 +130,28 @@ const TechSection = () => {
           <Marquee loop={0} speed={50} autoFill className="flex justify-between items-center" gradient={false} pauseOnHover={false}>
             <Image
               className="md:h-36 h-24 object-contain mx-8"
-              alt="Page asset"
+              alt="200+ KOLs Network metric"
               src="/Images/TB_4.svg"
               width={252}
               height={150}
             />
             <Image
               className="md:h-36 h-24 object-contain mx-8"
-              alt="Page asset"
+              alt="Elite Engineers capability"
               src="/Images/TB_3.svg"
               width={235}
               height={150}
             />
             <Image
               className="md:h-36 h-24 object-contain mx-8"
-              alt="Page asset"
+              alt="Scalable Solutions feature"
               src="/Images/TB_2.svg"
               width={236}
               height={150}
             />
             <Image
               className="md:h-[143px] h-[95px] object-contain mx-8"
-              alt="Page asset"
+              alt="50+ Projects Web2 Web3 AI"
               src="/Images/TB_1.svg"
               width={322}
               height={150}

@@ -30,7 +30,7 @@ const Footer = () => {
         <Link href="">
           <Image
             src="/Img/telegram.svg"
-            alt="Telegram_Icon"
+            alt="Contact Orbytx on Telegram"
             width={50}
             height={50}
           />
