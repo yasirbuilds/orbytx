@@ -204,6 +204,11 @@
     }
   }
 
+  /* Custom Gradient Backgrounds */
+  .bg-gradient-radial {
+    background: radial-gradient(circle at center, #7a00ff 0%, #42F8FF 50%, transparent 100%);
+  }
+
   @keyframes fadeInLeft {
     0% {
       opacity: 0;

@@ -6,7 +6,7 @@ import Marquee from "react-fast-marquee";
 
 const Footer = () => {
   return (
-    <footer className="flex flex-col items-center justify-center pt-12">
+    <footer className="flex flex-col items-center justify-center pt-12 overflow-hidden">
       <h2 className="uppercase md:text-8xl text-4xl leading-[1.3] mb-6 px-4 text-center">
         <span className="mont-reg">Built to</span>
      
