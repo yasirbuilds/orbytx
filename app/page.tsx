@@ -22,27 +22,27 @@ export const metadata: Metadata = {
     'innovation strategy'
   ],
   openGraph: {
-    title: 'Orbyt-X - Revolutionary Digital Solutions & Innovation',
+    title: 'Orbytx - Revolutionary Digital Solutions & Innovation',
     description: 'Built to Execute, Structured to Scale. Your execution partner for Web2, Web3, and AI projects.',
     type: 'website',
-    url: 'https://orbyt-x.com',
+    url: 'https://orbytx.com',
     images: [
       {
         url: '/Images/Hero_BG.svg',
         width: 1200,
         height: 630,
-        alt: 'Orbyt-X Digital Solutions'
+        alt: 'Orbytx Digital Solutions'
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Orbyt-X - Revolutionary Digital Solutions & Innovation',
+    title: 'Orbytx - Revolutionary Digital Solutions & Innovation',
     description: 'Built to Execute, Structured to Scale. Your execution partner for Web2, Web3, and AI projects.',
     images: ['/Images/Hero_BG.svg']
   },
   alternates: {
-    canonical: 'https://orbyt-x.com'
+    canonical: 'https://orbytx.com'
   }
 }
 
