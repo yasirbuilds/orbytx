@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { useRef } from "react";
+import Marquee from "react-fast-marquee";
 
 
 
@@ -42,7 +43,7 @@ const HeroSection = () => {
     <section ref={containerRef} className="overflow-hidden">
 
       <div className="heading  ">
-        <div className="bg-[url('/hero/hero-bg.png')] md:h-screen h-auto bg-cover bg-center flex flex-col items-center justify-center py-10 px-4 text-white relative z-20 lg:order-1 lg:h-auto lg:min-h-[500px] pt-28 md:pt-48">
+        <div className="bg-[url('/hero/hero-bg.png')] md:h-screen h-auto bg-cover bg-center flex flex-col items-center justify-center py-10 px-4 text-white relative z-20 lg:order-1 lg:h-auto lg:min-h-[500px] pt-28 md:pt-24">
           <AnimatedBackground />
           <div className="container mx-auto flex flex-col items-center justify-center">
           <div className="absolute -top-8 -left-20 w-48 h-48 bg-[#01F6FF]/50 rounded-full blur-3xl -z-10"></div>
@@ -89,6 +90,38 @@ const HeroSection = () => {
             height={1000}
             className="w-[100px] md:w-[200px]"
           />
+        <div className="mt-4 overflow-hidden">
+          <Marquee loop={0} speed={50} autoFill className="flex justify-between items-center" gradient={false} pauseOnHover={false}>
+            <Image
+              className=" h-24 object-contain mx-8"
+              alt="Page asset"
+              src="/Images/TB_4.svg"
+              width={252}
+              height={150}
+            />
+            <Image
+              className=" h-24 object-contain mx-8"
+              alt="Page asset"
+              src="/Images/TB_3.svg"
+              width={235}
+              height={150}
+            />
+            <Image
+              className=" h-24 object-contain mx-8"
+              alt="Page asset"
+              src="/Images/TB_2.svg"
+              width={236}
+              height={150}
+            />
+            <Image
+              className=" h-[95px] object-contain mx-8"
+              alt="Page asset"
+              src="/Images/TB_1.svg"
+              width={322}
+              height={150}
+            />
+          </Marquee>
+        </div>
         </div>
         </div>
       </div>
