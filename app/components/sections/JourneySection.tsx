@@ -127,45 +127,8 @@ const JourneySection = () => {
       });
     }
 
-    // 5. GRADIENT TEXT Animation
-    const gradientTexts = sectionRef.current.querySelectorAll('.gradient-text');
-    gradientTexts.forEach(text => {
-      gsap.set(text, { backgroundPosition: "0% center", backgroundSize: "200%" });
-      gsap.to(text, {
-        backgroundPosition: "200% center",
-        duration: 3,
-        ease: "none",
-        repeat: -1,
-        scrollTrigger: {
-          trigger: text,
-          start: "top 80%",
-          toggleActions: "play none none reverse"
-        }
-      });
-    });
+  
 
-    // 6. JOURNEY POINTS Hover Effects
-    journeyPoints.forEach((point) => {
-      if (point) {
-        point.addEventListener('mouseenter', () => {
-          gsap.to(point, {
-            scale: 1.05,
-            y: -10,
-            duration: 0.3,
-            ease: "power2.out"
-          });
-        });
-
-        point.addEventListener('mouseleave', () => {
-          gsap.to(point, {
-            scale: 1,
-            y: 0,
-            duration: 0.3,
-            ease: "power2.out"
-          });
-        });
-      }
-    });
 
     return () => {
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());
