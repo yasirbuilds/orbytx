@@ -4,7 +4,6 @@ import './globals.css'
 import { ScrollProvider } from "./context/ScrollContext";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
-import { AOSInit } from "./components/animations/aos";
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -85,13 +84,13 @@ export const metadata: Metadata = {
   // Icons
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '16x16 32x32' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicons/favicon.png', sizes: '16x16', type: 'image/png'  },
+      { url: '/favicons/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
     ],
-    shortcut: '/favicon.ico',
+    shortcut: '/favicons/favicon.png',
     apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180' },
+      { url: '/favicons/apple.png', sizes: '180x180' },
     ]
   },
   
@@ -141,7 +140,6 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <ScrollProvider>
-          <AOSInit />
           <Header />
           {children}
           <Footer />
