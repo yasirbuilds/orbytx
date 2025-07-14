@@ -26,13 +26,37 @@ const Footer = () => {
           Orbytx is ready to power your execution layer.
         </p>
       </div>
-      <div className="pl-4 md:flex justify-center">
-        <Link href="">
+      <div className="pl-4 flex justify-center gap-5">
+        <Link href="https://t.me/andresogs" className="hover:scale-110 transition-transform duration-300">
           <Image
-            src="/Img/telegram.svg"
+            src="/Social/tg.png"
             alt="Contact Orbytx on Telegram"
-            width={50}
-            height={50}
+            width={40}
+            height={40}
+          />
+        </Link>
+        <Link href="https://x.com/orbytx?s=21" className="hover:scale-110 transition-transform duration-300">
+          <Image
+            src="/Social/x.png"
+            alt="Contact Orbytx on X"
+            width={40}
+            height={40}
+          />
+        </Link>
+        <Link href="https://vt.tiktok.com/ZSBbuagd5/" className="hover:scale-110 transition-transform duration-300">
+          <Image
+            src="/Social/tt.png"
+            alt="Contact Orbytx on TikTok"
+            width={40}
+            height={40}
+          />
+        </Link>
+        <Link href="https://www.instagram.com/orbytx?igsh=eGJnbHhocW9mMXhx" className="hover:scale-110 transition-transform duration-300">
+          <Image
+            src="/Social/ig.png"
+            alt="Contact Orbytx on Instagram"
+            width={40}
+            height={40}
           />
         </Link>
       </div>

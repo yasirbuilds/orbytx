@@ -182,94 +182,116 @@ const TechSection = () => {
         <div className="">
           <Marquee speed={50} gradient={false} pauseOnHover={true}>
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="Binance cryptocurrency exchange logo"
-              src="/Images/partners/binance-logo.svg"
+              src="/Brands/OKX.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="OKX cryptocurrency exchange logo"
-              src="/Images/partners/okx-logo.svg"
+              src="/Brands/Bitget.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="Bybit cryptocurrency exchange logo"
-              src="/Images/partners/bybit-logo.svg"
+              src="/Brands/Bybit.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="Bitget cryptocurrency exchange logo"
-              src="/Images/partners/bitget-logo.svg"
+              src="/Brands/Group_28.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="Truth Foundation partner logo"
-              src="/Images/partners/truth-social-logo.svg"
+              src="/Brands/NETFLIX.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="Netflix streaming platform logo"
-              src="/Images/partners/netflix-logo.svg"
+              src="/Brands/Red_Bull.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="Starz Play streaming platform logo"
-              src="/Images/partners/starz-logo.svg"
+              src="/Brands/STARZ.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="Red Bull energy drink brand logo"
-              src="/Images/partners/redbull-logo.svg"
+              src="/Brands/TRUTH_SOCIAL.svg"
               width={120}
               height={54}
             />
-            <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
-              alt="Microsoft technology company logo"
-              src="/Images/partners/microsoft-logo.svg"
-              width={120}
-              height={54}
-            />
+           
             {/* Repeat for seamless loop */}
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="Binance cryptocurrency exchange logo"
-              src="/Images/partners/binance-logo.svg"
+              src="/Brands/OKX.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="OKX cryptocurrency exchange logo"
-              src="/Images/partners/okx-logo.svg"
+              src="/Brands/Bitget.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="Bybit cryptocurrency exchange logo"
-              src="/Images/partners/bybit-logo.svg"
+              src="/Brands/Bybit.svg"
               width={120}
               height={54}
             />
             <Image
-              className="md:w-[120px] md:h-[54px] w-[90px] h-9 object-contain mx-8 marquee-logo"
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
               alt="Bitget cryptocurrency exchange logo"
-              src="/Images/partners/bitget-logo.svg"
+              src="/Brands/Group_28.svg"
+              width={120}
+              height={54}
+            />
+            <Image
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
+              alt="Truth Foundation partner logo"
+              src="/Brands/NETFLIX.svg"
+              width={120}
+              height={54}
+            />
+            <Image
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
+              alt="Netflix streaming platform logo"
+              src="/Brands/Red_Bull.svg"
+              width={120}
+              height={54}
+            />
+            <Image
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
+              alt="Starz Play streaming platform logo"
+              src="/Brands/STARZ.svg"
+              width={120}
+              height={54}
+            />
+            <Image
+              className="md:w-[120px] md:h-[54px] w-[80px] h-[54px] object-contain mx-8 marquee-logo"
+              alt="Red Bull energy drink brand logo"
+              src="/Brands/TRUTH_SOCIAL.svg"
               width={120}
               height={54}
             />
@@ -290,7 +312,7 @@ const TechSection = () => {
           ref={techImageRef}
           className=" w-full md:col-span-2 mt-2 max-w-[400px] object-contain"
           alt="3D technology visualization showing innovation and speed"
-          src="/tech-section.png"
+          src="/Img/3D_Glass.png"
           width={2000}
           height={2000}
         />
