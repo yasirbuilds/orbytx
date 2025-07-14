@@ -64,7 +64,7 @@ const Header = () => {
 
         {/* Desktop CTA Button */}
         <div className="hidden 2xl:block">
-           <Link href="">
+           <Link href="https://t.me/andresogs">
               <Image
                 src="/Img/telegram.svg"
                 alt="Contact Orbytx on Telegram"
@@ -139,7 +139,7 @@ const Header = () => {
             ))}
           </nav>
           <div className="md:flex justify-center mt-24">
-            <Link href="">
+            <Link href="https://t.me/andresogs">
               <Image
                 src="/Img/telegram.svg"
                 alt="Contact Orbytx on Telegram"

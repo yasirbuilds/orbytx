@@ -16,28 +16,28 @@ const services = [
     title: "Marketing Strategy",
     description:
       "Performance architecture, funnel systems, paid acquisition and narrative development.",
-    icon: "/services/0001.png",
+    icon: "/services/01.png",
     bgImage: "/artboard-1-copy-13-4x-2-1.png",
   },
   {
     title: "Influencer and KOL Management",
     description:
       "Full-service campaign design and execution across Web2 and Web3 creators.",
-    icon: "/services/0002.png",
+    icon: "/services/02.png",
     bgImage: "/artboard-1-copy-13-4x-2-1.png",
   },
   {
     title: "Product and Engineering",
     description:
       "Frontend and backend platforms, blockchain integrations and AI product development.",
-    icon: "/services/0003.png",
+    icon: "/services/03.png",
     bgImage: "/artboard-1-copy-13-4x-2-1.png",
   },
   {
     title: "Design and Visual Identity",
     description:
       "Performance architecture, funnel systems, paid acquisition and narrative development.",
-    icon: "/services/0005.png",
+    icon: "/services/04.webp",
     bgImage: "/artboard-1-copy-13-4x-2-1.png",
   },
 ];
