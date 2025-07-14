@@ -3,13 +3,7 @@
 import Image from "next/image";
 import { Card, CardContent } from "../card";
 import useEmblaCarousel from "embla-carousel-react";
-import { useCallback, useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-// Register GSAP plugins
-gsap.registerPlugin(ScrollTrigger);
+import { useCallback } from "react";
 
 const services = [
   {
@@ -61,59 +55,8 @@ const ServiceSection = () => {
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
 
-  // Refs for GSAP animation
-  const containerRef = useRef<HTMLDivElement>(null);
-  const carouselRef = useRef<HTMLDivElement>(null);
-
-  // GSAP ScrollTrigger animation
-  useGSAP(() => {
-    if (!containerRef.current || !carouselRef.current) return;
-
-    const cards = carouselRef.current.querySelectorAll('.service-card');
-    const totalWidth = cards.length * 100; // Each card is 100% width on mobile, adjust as needed
-
-    // Create horizontal scroll animation
-    const scrollTween = gsap.to(cards, {
-      x: () => `-${totalWidth - 100}%`,
-      ease: "none",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        pin: true,
-        scrub: 1,
-        end: () => `+=${totalWidth * 5}`, // Adjust multiplier for scroll distance
-        invalidateOnRefresh: true,
-      }
-    });
-
-    // Animate individual cards on scroll
-    cards.forEach((card) => {
-      gsap.fromTo(card, 
-        {
-          opacity: 0.7,
-          scale: 0.9,
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          scrollTrigger: {
-            trigger: card,
-            containerAnimation: scrollTween,
-            start: "left center",
-            end: "right center",
-            scrub: true,
-            toggleActions: "play none none reverse",
-          }
-        }
-      );
-    });
-
-    return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    };
-  }, []);
-
   return (
-    <section className="relative w-full py-16 md:pl-10 px-4" id="services" ref={containerRef}>
+    <section className="relative w-full py-16 md:pl-10 px-4" id="services">
       <h2
         className="2xl:text-6xl sm:text-5xl text-xl 2xl:w-4/12"
         data-aos="fade-right"
@@ -152,9 +95,9 @@ const ServiceSection = () => {
 
       <div className="md:mt-16 mt-10">
         <div className="embla" ref={emblaRef}>
-          <div className="embla__container flex" ref={carouselRef}>
+          <div className="embla__container flex">
             {services.map((service, index) => (
-              <div key={index} className="embla__slide md:pr-8 pr-4">
+              <div key={index} className="embla__slide pr-2 pl-2 md:pr-8 md:pl-0">
                 <Card className="service-card w-full md:h-[550px] h-[440px] rounded-[17px] bg-[#18003d] overflow-hidden border border-[#7a00ff] border-solid text-white">
                   <CardContent className="p-0 h-full relative">
                     {/* Glow effect behind the icon */}
