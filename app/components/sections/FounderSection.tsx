@@ -357,6 +357,7 @@ const FounderSection = () => {
             height={2000}
             className="w-full md:h-screen h-auto object-cover summit-imag transform-gp"
             loading="lazy"
+            unoptimized
           />
         </div>
         <h2 className="uppercase md:text-8xl text-4xl text-center leading-[1.3] mt-6 transform-gpu">
