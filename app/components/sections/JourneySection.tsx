@@ -8,7 +8,6 @@ import { useGSAP } from "@gsap/react";
 
 const JourneySection = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const point1Ref = useRef<HTMLParagraphElement>(null);
   const point2Ref = useRef<HTMLParagraphElement>(null);
   const point3Ref = useRef<HTMLParagraphElement>(null);
@@ -21,23 +20,6 @@ const JourneySection = () => {
 
   useGSAP(() => {
     if (!sectionRef.current) return;
-
-    // 1. TITLE REVEAL Animation
-    if (titleRef.current) {
-      gsap.set(titleRef.current, { y: 100, opacity: 0 });
-      gsap.to(titleRef.current, {
-        y: 0,
-        opacity: 1,
-        duration: 1.5,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: titleRef.current,
-          start: "top 80%",
-          end: "bottom 20%",
-          scrub: 1
-        }
-      });
-    }
 
     if (chipsRef.current) {
       gsap.set(chipsRef.current, { scale: 0.8, opacity: 0.7 });
@@ -99,11 +81,11 @@ const JourneySection = () => {
   return (
     <section className="bg-[#18003D] text-white py-16 relative overflow-hidden" id="journey" ref={sectionRef}>
       {/* Enhanced Background Glow */}
-      <div className="absolute inset-0 journey-glow">
+      <div className="absolute inset-0 gpu-accelerated journey-glow">
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-[#7A00FF]/30 to-[#00F6FF]/20 rounded-full blur-3xl"></div>
       </div>
 
-      <h2 className="uppercase md:text-6xl text-4xl text-center leading-[1.3] mb-16 relative z-10" ref={titleRef}>
+      <h2 className="uppercase md:text-6xl text-4xl text-center leading-[1.3]  gpu-accelerated mb-16 relative z-10" >
         <span className="mont-reg">
           Start your journey.
           <br />
@@ -137,7 +119,7 @@ const JourneySection = () => {
         <ChipsSequence
           width={600}
           height={600}
-          className="rounded-lg aspect-square object-cover"
+          className="rounded-lg aspect-square object-cover gpu-accelerated will-change-transform"
           start="top 80%" 
           end="bottom 20%" 
           scrub={1} 
