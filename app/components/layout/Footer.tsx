@@ -8,13 +8,13 @@ const Footer = () => {
   return (
     <footer className="flex flex-col items-center justify-center pt-12 overflow-hidden">
       <h2 className="uppercase md:text-8xl text-4xl leading-[1.3] mb-6 px-4 text-center">
-        <span className="mont-reg">Built to</span>
+        <span className="mont-reg md:mr-4 mr-2">Built to</span>
      
         <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent">
           EXECUTE.
         </span>
         <br />
-        <span className="mont-reg">Ready to</span>
+        <span className="mont-reg md:mr-4 mr-2">Ready to</span>
 
         <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent">
           Scale.
@@ -61,7 +61,7 @@ const Footer = () => {
         </Link>
       </div>
       <div className="mt-5">
-        <Marquee speed={50} className="flex justify-between items-center text-9xl uppercase font-extrabold" gradient={false} pauseOnHover={false}>
+        <Marquee speed={50} className="md:text-9xl text-6xl uppercase font-extrabold" gradient={false} pauseOnHover={false}>
           Orbytx Execution Across Web2 Web3 AI
         </Marquee>
       </div>

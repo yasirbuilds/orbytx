@@ -319,9 +319,9 @@ const TechSection = () => {
         </div>
 
         <div className="mt-10 relative">
-          <h2 className="uppercase text-4xl text-center md:text-left md:text-6xl leading-[1.3] mb-6 text-white" ref={heading2Ref}>
+          <h2 className="uppercase md:w-[200px] text-4xl text-center md:text-left md:text-6xl leading-[1.3] mb-6 text-white" ref={heading2Ref}>
             <span className="mont-reg">WE 
-            <br />Move</span>
+            Move</span>
             <br />
             <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent gradient-text">
               FASTER.

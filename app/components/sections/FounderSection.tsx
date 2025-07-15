@@ -305,14 +305,14 @@ const FounderSection = () => {
         </div>
       </div>
       
-      <div className="mt-12 flex flex-col transform-gpu">
-        <div className=" overflow-hidden transform-gpu">
+      <div className="mt-12 flex flex-col transform-gp">
+        <div className=" overflow-hidden transform-gp">
           <Image
             src="/founder/crypto-conference.gif"
             alt="Andres Meneses speaking at the largest Spanish crypto summit conference"
             width={2000}
             height={2000}
-            className="w-full md:h-screen h-auto object-contain summit-image transform-gpu"
+            className="w-full md:h-screen h-auto object-cover summit-imag transform-gp"
           />
         </div>
         <h2 className="uppercase md:text-8xl text-4xl text-center leading-[1.3] mt-6 transform-gpu">
