@@ -92,16 +92,10 @@ const HeroSection = () => {
               development, influencer strategy, public relations, design and
               content production.
             </p>
-            {/* <Image
-              src="/Img/Logo_HS.svg"
-              alt="Orbytx company logo"
-              width={1000}
-              height={1000}
-              className="w-[100px] md:w-[200px]"
-            /> */}
-            <h3 className="text-center text-2xl md:text-5xl font-bold mb-12">Awards</h3>
+            
           </div>
-          <div className="mt-4 overflow-hidden flex items-center">
+          <div className=" flex flex-col items-center overflow-hidden">
+          <h3 className="text-center uppercase text-2xl md:text-5xl font-bold mb-12">Awards</h3>
             <Marquee
               loop={0}
               speed={50}
