@@ -39,45 +39,6 @@ const JourneySection = () => {
       });
     }
 
-    // 2. JOURNEY POINTS Sequential Animation
-    const journeyPoints = [point1Ref.current, point2Ref.current, point3Ref.current];
-    const journeyLines = sectionRef.current.querySelectorAll('.journey-line');
-    
-    journeyPoints.forEach((point, index) => {
-      if (point) {
-        gsap.set(point, { x: index % 2 === 0 ? -50 : 50, opacity: 0 });
-        
-        gsap.to(point, {
-          x: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: point,
-            start: "top 85%",
-            end: "bottom 15%",
-            scrub: 1
-          }
-        });
-
-        // Animate connecting lines
-        if (journeyLines[index]) {
-          gsap.set(journeyLines[index], { scaleY: 0, transformOrigin: "top center" });
-          gsap.to(journeyLines[index], {
-            scaleY: 1,
-            duration: 0.8,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: point,
-              start: "top 80%",
-              toggleActions: "play none none reverse"
-            }
-          });
-        }
-      }
-    });
-
-    // 3. CHIPS SEQUENCE Enhancement
     if (chipsRef.current) {
       gsap.set(chipsRef.current, { scale: 0.8, opacity: 0.7 });
       
