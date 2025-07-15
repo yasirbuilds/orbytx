@@ -61,8 +61,8 @@ const Footer = () => {
         </Link>
       </div>
       <div className="mt-5">
-        <Marquee speed={50} className="md:text-9xl text-6xl uppercase font-extrabold" gradient={false} pauseOnHover={false}>
-          Orbytx Execution Across Web2 Web3 AI
+        <Marquee speed={50} className="md:text-9xl text-6xl uppercase font-extrabold overflow-hidden" gradient={false} pauseOnHover={false}>
+          Orbytx . Execution . Across . Web2 . Web3 . AI
         </Marquee>
       </div>
       <div className="flex flex-row justify-between w-full items-center mt-10 px-4">
