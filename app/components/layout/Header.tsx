@@ -43,6 +43,8 @@ const Header = () => {
             width={120}
             height={50}
             className="w-[120px]"
+            priority
+            loading="eager"
           />
         </div>
 
@@ -70,6 +72,7 @@ const Header = () => {
               alt="Contact Orbytx on Telegram"
               width={50}
               height={50}
+              loading="lazy"
             />
           </Link>
         </div>
@@ -82,6 +85,7 @@ const Header = () => {
             width={120}
             height={120}
             className="w-full h-full"
+            loading="lazy"
           />
         </button>
       </div>
@@ -145,6 +149,7 @@ const Header = () => {
                 alt="Contact Orbytx on Telegram"
                 width={50}
                 height={50}
+                loading="lazy"
               />
             </Link>
           </div>

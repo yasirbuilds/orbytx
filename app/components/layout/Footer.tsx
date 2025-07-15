@@ -33,6 +33,7 @@ const Footer = () => {
             alt="Contact Orbytx on Telegram"
             width={40}
             height={40}
+            loading="lazy"
           />
         </Link>
         <Link href="https://x.com/orbytx?s=21" className="hover:scale-110 transition-transform duration-300">
@@ -41,6 +42,7 @@ const Footer = () => {
             alt="Contact Orbytx on X"
             width={40}
             height={40}
+            loading="lazy"
           />
         </Link>
         <Link href="https://vt.tiktok.com/ZSBbuagd5/" className="hover:scale-110 transition-transform duration-300">
@@ -49,6 +51,7 @@ const Footer = () => {
             alt="Contact Orbytx on TikTok"
             width={40}
             height={40}
+            loading="lazy"
           />
         </Link>
         <Link href="https://www.instagram.com/orbytx?igsh=eGJnbHhocW9mMXhx" className="hover:scale-110 transition-transform duration-300">
@@ -57,6 +60,7 @@ const Footer = () => {
             alt="Contact Orbytx on Instagram"
             width={40}
             height={40}
+            loading="lazy"
           />
         </Link>
       </div>
@@ -84,6 +88,7 @@ const Footer = () => {
             alt="Top_Icon"
             width={22}
             height={22}
+            loading="lazy"
           />
    
       </div>

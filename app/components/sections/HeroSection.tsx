@@ -49,6 +49,8 @@ const HeroSection = () => {
               width={300}
               height={50}
               className="w-full h-4"
+              priority
+              loading="eager"
             />
             <h1 className=" relative clamp uppercase text-4xl md:text-7xl text-center leading-[1.3] my-4">
               <span className="mont-reg">Built to</span>
@@ -83,6 +85,7 @@ const HeroSection = () => {
               width={300}
               height={50}
               className="w-full h-4"
+              loading="lazy"
             />
             <p className="text-center my-8 lg:text-lg">
               Orbytx delivers integrated execution across marketing,
@@ -115,6 +118,7 @@ const HeroSection = () => {
                   src={src}
                   width={352}
                   height={150}
+                  loading="lazy"
                 />
               ))}
             </Marquee>

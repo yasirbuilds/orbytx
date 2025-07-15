@@ -14,6 +14,8 @@ export const Logo = ({ className }: LogoProps) => {
         height={200}
         src="/Images/Logo.svg"
         alt="Orbytx - Digital Solutions Company Logo"
+        priority
+        loading="eager"
       />
     </Link>
   );
