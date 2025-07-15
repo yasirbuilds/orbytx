@@ -4,8 +4,7 @@
     "/Brands/bybit1.svg",
     "/Brands/redbull1.svg",
     "/Brands/netflix1.svg",
-    "/Brands/microsoft1.svg",
-    "/Brands/starzplay1.svg",
+    "/Brands/Binance-Logo.wine.svg",
   ];
 
   // Previously used logo filenames (not used in the component)
