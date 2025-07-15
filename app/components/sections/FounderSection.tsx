@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { colorBrandsLogo } from "@/app/lib/brandsData";
+import Link from "next/link";
 
 const FounderSection = () => {
   // Register ScrollTrigger plugin
@@ -15,7 +16,7 @@ const FounderSection = () => {
   const svgRef = useRef<SVGSVGElement>(null);
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
   const founderImageRef = useRef<HTMLImageElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const buttonRef = useRef<HTMLAnchorElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -281,6 +282,8 @@ const FounderSection = () => {
           width={2000}
           height={2000}
           className="w-full md:hidden object-contain max-w-2/3 founder-image transform-gpu md:h-screen md:flex-1"
+          priority
+          loading="eager"
         />
         <Image
           src="/founder/andres-desktop.png"
@@ -288,6 +291,8 @@ const FounderSection = () => {
           width={2000}
           height={2000}
           className="w-full hidden md:block object-contain max-w-2/3 founder-image transform-gpu md:h-screen md:flex-1"
+          priority
+          loading="eager"
         />
       </div>
 
@@ -321,12 +326,12 @@ const FounderSection = () => {
           possible through determination and innovation.
         </p>
         <div className="flex justify-center mt-10">
-          <button
+          <Link href="https://t.me/andresogs" target="_blank"
             ref={buttonRef}
             className="text-white cursor-pointer bg-[#171717] rounded-lg py-4 px-10 text-sm consultation-btn transform-gpu transition-all duration-300 hover:scale-105 hover:shadow-2xl"
           >
             Book Consultation
-          </button>
+          </Link>
         </div>
         <div className="flex flex-wrap my-12 justify-center items-end gap-y-8 md:gap-y-0">
           {colorBrandsLogo.map((src, idx) => (
@@ -337,6 +342,7 @@ const FounderSection = () => {
               src={src}
               width={120}
               height={120}
+              loading="lazy"
             />
           ))}
         </div>
@@ -350,6 +356,7 @@ const FounderSection = () => {
             width={2000}
             height={2000}
             className="w-full md:h-screen h-auto object-cover summit-imag transform-gp"
+            loading="lazy"
           />
         </div>
         <h2 className="uppercase md:text-8xl text-4xl text-center leading-[1.3] mt-6 transform-gpu">

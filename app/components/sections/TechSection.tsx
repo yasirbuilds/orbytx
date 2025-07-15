@@ -242,6 +242,7 @@ const TechSection = () => {
               src="/Img/3D_Glass.png"
               width={2000}
               height={2000}
+              loading="lazy"
             />
           </div>
 
@@ -291,6 +292,7 @@ const TechSection = () => {
                 src={src}
                 width={352}
                 height={150}
+                loading="lazy"
               />
             ))}
           </Marquee>

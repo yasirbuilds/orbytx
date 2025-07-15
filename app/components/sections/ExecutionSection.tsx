@@ -55,6 +55,7 @@ const ExecutionSection = () => {
               src="/Images/E_Arrow_R.svg"
               width={24}
               height={24}
+              loading="lazy"
             />
             <p className="text-white leading-[25px]" data-aos="fade-right">{point.description}</p>
           </div>
@@ -68,6 +69,7 @@ const ExecutionSection = () => {
           src="/Images/Exe_F.webp"
           width={800}
           height={600}
+          loading="lazy"
         />
 
         {/* Desktop absolute positioned points - hidden on mobile */}
@@ -84,6 +86,7 @@ const ExecutionSection = () => {
               src={executionPoints[0].icon}
               width={24}
               height={24}
+              loading="lazy"
             />
           </div>
 
@@ -94,6 +97,7 @@ const ExecutionSection = () => {
               src={executionPoints[1].icon}
               width={24}
               height={24}
+              loading="lazy"
             />
             <div className="ml-4">
               <p className=" text-white  leading-[25px] md:w-[320px]">
@@ -116,6 +120,7 @@ const ExecutionSection = () => {
               src={executionPoints[2].icon}
               width={24}
               height={24}
+              loading="lazy"
             />
           </div>
 
@@ -126,6 +131,7 @@ const ExecutionSection = () => {
               src={executionPoints[3].icon}
               width={24}
               height={24}
+              loading="lazy"
             />
             <div className="ml-4">
               <p className=" text-white  leading-[25px] md:w-[350px]">
@@ -148,6 +154,7 @@ const ExecutionSection = () => {
               src={executionPoints[4].icon}
               width={24}
               height={24}
+              loading="lazy"
             />
           </div>
 
@@ -158,6 +165,7 @@ const ExecutionSection = () => {
               src={executionPoints[5].icon}
               width={24}
               height={24}
+              loading="lazy"
             />
             <div className="ml-4">
               <p className=" text-white  leading-[25px] md:w-[220px]">

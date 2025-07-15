@@ -95,6 +95,7 @@ const ServiceSection = () => {
                 width={100}
                 height={100}
                 className="rotate-180"
+                loading="lazy"
               />
             </button>
             <button onClick={scrollNext} className="mr-4 cursor-pointer">
@@ -103,6 +104,7 @@ const ServiceSection = () => {
                 src="/Images/Arrow_R.svg"
                 width={100}
                 height={100}
+                loading="lazy"
               />
             </button>
           </div>
@@ -134,6 +136,7 @@ const ServiceSection = () => {
                         src={service.icon}
                         width={300}
                         height={300}
+                        loading="lazy"
                       />
                     </div>
 
