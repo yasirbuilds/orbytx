@@ -64,14 +64,14 @@ const Header = () => {
 
         {/* Desktop CTA Button */}
         <div className="hidden 2xl:block">
-           <Link href="https://t.me/andresogs">
-              <Image
-                src="/Img/telegram.svg"
-                alt="Contact Orbytx on Telegram"
-                width={50}
-                height={50}
-              />
-            </Link>
+          <Link href="https://t.me/andresogs" target="_blank">
+            <Image
+              src="/Img/telegram.svg"
+              alt="Contact Orbytx on Telegram"
+              width={50}
+              height={50}
+            />
+          </Link>
         </div>
 
         {/* Mobile Hamburger Menu */}
@@ -139,7 +139,7 @@ const Header = () => {
             ))}
           </nav>
           <div className="md:flex justify-center mt-24">
-            <Link href="https://t.me/andresogs">
+            <Link href="https://t.me/andresogs" target="_blank">
               <Image
                 src="/Img/telegram.svg"
                 alt="Contact Orbytx on Telegram"
