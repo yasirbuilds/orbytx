@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { colorBrandsLogo } from "@/app/lib/brandsData";
 import Link from "next/link";
+import Marquee from "react-fast-marquee";
 
 const FounderSection = () => {
   // Register ScrollTrigger plugin
@@ -333,11 +334,11 @@ const FounderSection = () => {
             Book Consultation
           </Link>
         </div>
-        <div className="flex flex-wrap my-12 justify-center items-end gap-y-8 md:gap-y-0">
+        <Marquee autoFill loop={0} speed={50} className="flex justify-center items-end gap-y-8 mt-12">
           {colorBrandsLogo.map((src, idx) => (
             <Image
               key={`brand-logo-${idx}`}
-              className="md:w-[120px] w-[80px] mx-8"
+              className="md:w-[120px] w-[80px] max-h-[60px] aspect-video object-contain mx-8"
               alt={`Partner logo ${src}`}
               src={src}
               width={120}
@@ -345,7 +346,7 @@ const FounderSection = () => {
               loading="lazy"
             />
           ))}
-        </div>
+        </Marquee>
       </div>
 
       <div className="mt-12 flex flex-col transform-gp">
