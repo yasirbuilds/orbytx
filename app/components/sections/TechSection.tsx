@@ -5,8 +5,6 @@ import Marquee from "react-fast-marquee";
 import { awardsLogos } from "@/app/lib/awardsData";
 
 const TechSection = () => {
- 
-
   return (
     <section
       className="relative py-10 w-full bg-[#18003D] overflow-hidden"
@@ -18,13 +16,9 @@ const TechSection = () => {
       </div>
 
       <div className=" flex flex-col items-center overflow-hidden">
-   
         <div className="container px-4 md:px-20 mx-auto grid grid-cols-1 md:grid-cols-4 items-center justify-center">
           <div className="mt-12">
-            <h2
-              className="uppercase text-4xl text-center md:text-left md:text-6xl leading-[1.3] mb-6 text-white"
-   
-            >
+            <h2 className="uppercase text-4xl text-center md:text-left md:text-6xl leading-[1.3] mb-6 text-white">
               <span className="mont-reg">Tech moves</span>
               <br />
               <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent gradient-text">
@@ -34,7 +28,6 @@ const TechSection = () => {
           </div>
           <div className="flex md:col-span-2 justify-center">
             <Image
-
               className=" w-full md:col-span-2 mt-2 max-w-[400px] object-contain"
               alt="3D technology visualization showing innovation and speed"
               src="/Img/3D_Glass.png"
@@ -45,10 +38,7 @@ const TechSection = () => {
           </div>
 
           <div className="mt-10 relative">
-            <h2
-              className="uppercase md:w-[200px] text-4xl text-center md:text-left md:text-6xl leading-[1.3] mb-6 text-white"
-   
-            >
+            <h2 className="uppercase md:w-[200px] text-4xl text-center md:text-left md:text-6xl leading-[1.3] mb-6 text-white">
               <span className="mont-reg">WE Move</span>
               <br />
               <span className="bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] bg-clip-text text-transparent gradient-text">
@@ -59,10 +49,7 @@ const TechSection = () => {
           </div>
         </div>
 
-        <p
-          className="mt-6 text-white md:text-xl text-center md:w-10/12 md:leading-[34px] mx-auto px-4 md:px-0 z-20"
-   
-        >
+        <p className="mt-6 text-white md:text-xl text-center md:w-10/12 md:leading-[34px] mx-auto px-4 md:px-0 z-20">
           At Orbytx we have a full suite of services; combining development,
           marketing, and strategic execution under one roof. Whether you&apos;re
           launching a new platform, scaling growth operations, or driving
@@ -73,7 +60,10 @@ const TechSection = () => {
         </p>
 
         {/* Mobile marquee layout */}
-        <div className="mt-16 overflow-hidden">
+        <h3 className="text-center uppercase text-2xl md:text-5xl font-bold mb-12 text-white mt-16 ">
+          Awards
+        </h3>
+        <div className="overflow-hidden">
           <Marquee
             loop={0}
             speed={50}

@@ -9,7 +9,7 @@ import StructuredData, { generateOrganizationData, generateWebsiteData } from ".
 import LLMMetadata from "./components/seo/LLMMetadata";
 
 export const metadata: Metadata = {
-  title: 'Revolutionary Digital Solutions & Innovation',
+  title: 'Strategic Execution Firm',
   description: 'Orbytx delivers cutting-edge digital solutions, innovative technology services, and transformative business strategies. Web2, Web3, AI development with 200+ KOL network.',
   keywords: [
     'digital solutions',
