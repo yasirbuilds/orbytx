@@ -75,7 +75,7 @@ const TechSection = () => {
             {awardsLogos.map((src, idx) => (
               <Image
                 key={`award-logo-${idx}`}
-                className="h-32  object-contain mx-8"
+                className="h-32  object-contain md:mx-8"
                 alt={`Award logo ${src}`}
                 src={src}
                 width={352}

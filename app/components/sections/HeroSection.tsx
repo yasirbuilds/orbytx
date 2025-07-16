@@ -37,7 +37,7 @@ const HeroSection = () => {
   return (
     <section ref={containerRef} className="overflow-hidden" id="home">
       <div className="heading  ">
-        <div className="bg-[url('/hero/hero-bg.png')] md:h-screen h-auto bg-cover bg-center flex flex-col items-center justify-center py-10 md:px-0 px-4 text-white relative z-20 lg:order-1 lg:h-auto lg:min-h-[500px] pt-28 md:pt-24">
+        <div className="bg-[url('/hero/hero-bg.webp')] md:h-screen h-auto bg-cover bg-center flex flex-col items-center justify-center py-10 md:px-0 px-4 text-white relative z-20 lg:order-1 lg:h-auto lg:min-h-[500px] pt-28 md:pt-24">
           <AnimatedBackground />
           <div className="container mx-auto flex flex-col items-center justify-center">
             <div className="absolute -top-8 -left-20 w-48 h-48 bg-[#01F6FF]/50 rounded-full blur-3xl -z-10"></div>
@@ -107,7 +107,7 @@ const HeroSection = () => {
               {awardsLogos.map((src, idx) => (
                 <Image
                   key={`award-logo-${idx}`}
-                  className="h-32  object-contain mx-8"
+                  className="h-32  object-contain md:mx-8"
                   alt={`Award logo ${src}`}
                   src={src}
                   width={352}
