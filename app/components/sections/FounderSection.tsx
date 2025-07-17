@@ -19,6 +19,8 @@ const FounderSection = () => {
   const founderImageRef = useRef<HTMLImageElement>(null);
   const buttonRef = useRef<HTMLAnchorElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!svgRef.current || !sectionRef.current) return;
@@ -225,7 +227,19 @@ const FounderSection = () => {
     >
       <AnimatedBackground />
       <div className="container mx-auto px-4 md:px-20">
-        <h2 className="2xl:text-6xl sm:text-5xl text-5xl mb-12">The Founder</h2>
+        <div className="flex flex-col md: w-fit relative z-10 mb-12">
+          <span
+            className="pb-8 md:pb-5 md:text-6xl text-3xl uppercase w-fit font-extrabold"
+            ref={titleRef}
+          >
+            THE FOUNDER
+          </span>
+          <div
+            className="h-1 bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] w-full"
+            ref={progressBarRef}
+          />
+        </div>
+        {/* <h2 className="2xl:text-6xl sm:text-5xl text-5xl mb-12">The Founder</h2> */}
         <div className="flex items-start flex-row gap-4 justify-between parallax-slow transform-gpu">
           <svg
             ref={svgRef}

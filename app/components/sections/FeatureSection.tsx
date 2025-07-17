@@ -64,14 +64,14 @@ const FeatureSection = () => {
   }, []);
 
   return (
-    <section className="py-16 2xl:px-[122px] px-4 bg-[#0B001B] relative overflow-hidden" id="features" ref={sectionRef}>
+    <section className="py-16 2xl:px-[122px] px-4 bg-[url('/bg-scope.webp')] bg-cover bg-center bg-no-repeat relative overflow-hidden" id="features" ref={sectionRef}>
       {/* Background Glow */}
       <div className="absolute inset-0 features-glow">
         <div className="absolute left-1/4 top-1/4 w-[400px] h-[400px] bg-[#7A00FF]/20 rounded-full blur-3xl"></div>
         <div className="absolute right-1/4 bottom-1/4 w-[300px] h-[300px] bg-[#00F6FF]/15 rounded-full blur-3xl"></div>
       </div>
 
-      <div className="flex flex-col md: w-[300px] relative z-10">
+      <div className="flex flex-col md: w-fit relative z-10">
         <h2 className="text-white pb-8 md:pb-5 md:text-6xl text-3xl uppercase w-fit" ref={titleRef}>
           Scope
         </h2>
@@ -89,7 +89,7 @@ const FeatureSection = () => {
             </p>
             <div className="relative w-full">
               <div className="h-[1px] bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] w-full feature-progress" />
-              <div className="h-[10px] w-[10px] aspect-square hidden md:block absolute bottom-[-5px] right-0 bg-gradient-to-r from-[#00F6FF] to-[#7A00FF] gradient-dot" />
+              <div className="h-[10px] w-[10px] aspect-square hidden md:block absolute bottom-[-5px] right-0 bg-white" />
             </div>
           </div>
         ))}

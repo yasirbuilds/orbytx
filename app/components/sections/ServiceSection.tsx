@@ -10,7 +10,7 @@ const services = [
     title: "Marketing Strategy",
     description:
       "Performance architecture, funnel systems, paid acquisition and narrative development.",
-    icon: "/services/01.png",
+    icon: "/services/001.png",
     bgImage: "/artboard-1-copy-13-4x-2-1.png",
   },
   {
