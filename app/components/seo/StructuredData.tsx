@@ -80,7 +80,7 @@ export const generateOrganizationData = (): OrganizationData => ({
   name: "Orbytx",
   url: "https://orbytx.com",
   logo: "https://orbytx.com/Images/logo.svg",
-  description: "Orbytx delivers cutting-edge digital solutions, innovative technology services, and transformative business strategies.",
+  description: "Orbytx - Strategic Execution Firm",
   foundingDate: "2023",
   contactPoint: {
     "@type": "ContactPoint",
@@ -99,7 +99,7 @@ export const generateWebsiteData = (): WebsiteData => ({
   "@type": "WebSite",
   name: "Orbytx",
   url: "https://orbytx.com",
-  description: "Revolutionary Digital Solutions & Innovation",
+  description: "Orbytx - Strategic Execution Firm",
   publisher: {
     "@type": "Organization",
     name: "Orbytx",

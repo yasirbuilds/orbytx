@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://orbytx.com'),
   title: {
     template: '%s | Orbytx',
-    default: 'Orbytx - Revolutionary Digital Solutions & Innovation'
+    default: 'Orbytx - Strategic Execution Firm'
   },
   description: 'Orbytx delivers cutting-edge digital solutions, innovative technology services, and transformative business strategies. Explore our comprehensive digital expertise.',
   keywords: [
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName: 'Orbytx',
-    title: 'Orbytx - Revolutionary Digital Solutions & Innovation',
+    title: 'Orbytx - Strategic Execution Firm',
     description: 'Orbytx delivers cutting-edge digital solutions, innovative technology services, and transformative business strategies.',
     url: 'https://orbytx.com',
     images: [

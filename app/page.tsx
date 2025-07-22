@@ -9,7 +9,7 @@ import StructuredData, { generateOrganizationData, generateWebsiteData } from ".
 import LLMMetadata from "./components/seo/LLMMetadata";
 
 export const metadata: Metadata = {
-  title: 'Strategic Execution Firm',
+  title: 'Orbytx - Strategic Execution Firm',
   description: 'Orbytx delivers cutting-edge digital solutions, innovative technology services, and transformative business strategies. Web2, Web3, AI development with 200+ KOL network.',
   keywords: [
     'digital solutions',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     'innovation strategy'
   ],
   openGraph: {
-    title: 'Orbytx - Revolutionary Digital Solutions & Innovation',
+    title: 'Orbytx - Strategic Execution Firm',
     description: 'Built to Execute, Structured to Scale. Your execution partner for Web2, Web3, and AI projects.',
     type: 'website',
     url: 'https://orbytx.com',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Orbytx - Revolutionary Digital Solutions & Innovation',
+    title: 'Orbytx - Strategic Execution Firm',
     description: 'Built to Execute, Structured to Scale. Your execution partner for Web2, Web3, and AI projects.',
     images: ['/Images/Hero_BG.svg']
   },
